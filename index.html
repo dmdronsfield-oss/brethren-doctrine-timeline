@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Received, Dropped, Added</title>
+<meta name="description" content="An interactive timeline of doctrines received, dropped and added in the Exclusive Brethren line, with primary sources.">
+<meta property="og:title" content="Received, Dropped, Added">
+<meta property="og:description" content="Doctrines in the Exclusive Brethren line, from the apostles to Kelly-Lowe-Glanton, with primary sources.">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1c17'/%3E%3Crect x='6' y='8' width='20' height='4' rx='2' fill='%234fb39a'/%3E%3Crect x='6' y='14' width='13' height='4' rx='2' fill='%23e06e52'/%3E%3Crect x='19' y='20' width='7' height='4' rx='2' fill='%238f86e8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2ea; --surface:#fffdf8; --surface-2:#f0ebe1; --ink:#1f1c17; --ink-2:#4a443a; --muted:#7a7366; --border:#e3dccd; --border-2:#cfc6b4;
+  --kept:#2e7d6b; --kept-seed:#b3dccf; --form:#c4861a; --dropped:#b2472f; --dropped-seed:#efc2b5; --added:#5149a6; --added-seed:#cdc9f1;
+  --still:#a39c8f; --accent:#7a2e1d; --focus:#3b6fd6; --hover:rgba(31,28,23,.045); --sel:rgba(122,46,29,.08);
+  --shadow:0 18px 50px rgba(40,30,15,.18),0 2px 8px rgba(40,30,15,.08);
+  --label-w:230px; --row-h:40px; --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#1d1a15; --surface-2:#25211b; --ink:#efe9dd; --ink-2:#cfc7b8; --muted:#9e9686; --border:#332e26; --border-2:#4a4338;
+  --kept:#4fb39a; --kept-seed:#23584b; --form:#e0a640; --dropped:#e06e52; --dropped-seed:#6b3426; --added:#958de9; --added-seed:#3c3772;
+  --still:#6f685c; --accent:#f0a487; --focus:#7ea6ff; --hover:rgba(255,255,255,.04); --sel:rgba(240,164,135,.10);
+  --shadow:0 18px 50px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4); color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --surface:#1d1a15; --surface-2:#25211b; --ink:#efe9dd; --ink-2:#cfc7b8; --muted:#9e9686; --border:#332e26; --border-2:#4a4338;
+    --kept:#4fb39a; --kept-seed:#23584b; --form:#e0a640; --dropped:#e06e52; --dropped-seed:#6b3426; --added:#958de9; --added-seed:#3c3772;
+    --still:#6f685c; --accent:#f0a487; --focus:#7ea6ff; --hover:rgba(255,255,255,.04); --sel:rgba(240,164,135,.10);
+    --shadow:0 18px 50px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+/* header */
+header.top{padding-top:34px;padding-bottom:18px}
+.top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.lede{color:var(--ink-2);max-width:760px;margin:12px 0 0;font-size:16px}
+.top-actions{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--ink-2);font-size:13px;font-weight:500;transition:background .15s,border-color .15s}
+.icon-btn:hover{border-color:var(--border-2);background:var(--surface-2)}
+.icon-btn svg{width:17px;height:17px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
+.stat:hover{border-color:var(--border-2)}
+.stat[aria-pressed="false"]{opacity:.5}
+.stat .n{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+.stat .l{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);margin-top:4px}
+.sw{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);margin-top:18px}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.search{position:relative;flex:1 1 220px;max-width:340px}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:0 34px 0 34px;outline:none}
+.search input:focus{border-color:var(--focus)}
+.search svg{position:absolute;left:10px;top:10px;width:18px;height:18px;color:var(--muted)}
+.search kbd{position:absolute;right:8px;top:9px}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--border-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted);background:var(--surface)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:3px;gap:2px}
+.seg button{border:0;background:transparent;height:30px;padding:0 11px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sel{height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:0 10px;font-size:13px}
+.spacer{flex:1}
+.toggles{display:flex;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.chip[aria-pressed="true"]{border-color:var(--ink-2);color:var(--ink)}
+.chip .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
+.chip[aria-pressed="true"] .dot{background:var(--ink);border-color:var(--ink)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2);padding:14px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg-seed{width:22px;height:8px;border-radius:3px;background:linear-gradient(90deg,var(--kept-seed) 50%,var(--kept) 50%)}
+.lg-still{width:22px;height:0;border-top:2px dashed var(--still)}
+
+/* chart */
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin:8px 0 28px;overflow:hidden}
+.scroller{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;position:relative}
+.inner{min-width:860px;position:relative}
+.grid-row{display:grid;grid-template-columns:var(--label-w) minmax(0,1fr)}
+.lab{position:sticky;left:0;z-index:3;background:var(--surface);border-right:1px solid var(--border)}
+.track{position:relative;height:var(--row-h)}
+.axis{border-bottom:1px solid var(--border);background:var(--surface)}
+.axis .lab{display:flex;align-items:flex-end;padding:0 14px 8px;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.axis .track{height:34px}
+.tick{position:absolute;bottom:7px;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tick.first{transform:none}
+.events .track{height:26px}
+.events .lab{border-right:1px solid var(--border)}
+.ev{position:absolute;top:6px;transform:translateX(-50%);font-size:10.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ev.l{transform:none}.ev.r{transform:translateX(-100%)}
+.lineage .track{height:46px}
+.lineage .lab{display:flex;align-items:center;padding:0 14px;font-size:12px;color:var(--muted)}
+.lin{position:absolute;top:9px;height:28px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);display:block;line-height:26px;padding:0 8px;font-size:11.5px;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:help;z-index:2}
+.lin:hover{border-color:var(--border-2)}
+.group .lab{padding:14px 14px 6px;font-family:var(--serif);font-size:19px;font-weight:600;display:flex;align-items:center;gap:8px}
+.group .track{height:auto}
+.group .lab .cnt{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400}
+.group .desc{position:relative;padding:16px 14px 6px;font-size:12.5px;color:var(--muted)}
+.row{cursor:pointer;border-top:1px solid transparent}
+.row:hover .lab,.row:hover .track{background-image:linear-gradient(var(--hover),var(--hover))}
+.row.sel .lab,.row.sel .track{background-image:linear-gradient(var(--sel),var(--sel))}
+.row .lab{display:flex;align-items:center;gap:9px;padding:0 14px;font-size:13.5px;font-weight:500;background-color:var(--surface)}
+.row .lab .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .lab .sw{width:8px;height:8px;border-radius:2px}
+.row:focus-visible{outline:none}
+.row:focus-visible .lab{box-shadow:inset 3px 0 0 var(--focus)}
+.seg-bar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:4px}
+.seg-bar.seed{border-radius:4px 0 0 4px}
+.seg-bar.solid.joined{border-radius:0 4px 4px 0}
+.still{position:absolute;top:50%;height:0;border-top:2px dashed var(--still);margin-top:-1px}
+.fade{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(90deg,#000 40%,transparent)}
+.yr{position:absolute;top:50%;transform:translate(-100%,-50%);padding-right:7px;font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.yr.end{transform:translate(0,-50%);padding:0 0 0 7px}
+.overlay{position:absolute;top:0;bottom:0;left:var(--label-w);right:0;pointer-events:none;z-index:1}
+.marker{position:absolute;top:0;bottom:0;border-left:1px dashed var(--border-2)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+mark{background:color-mix(in srgb,var(--form) 35%,transparent);color:inherit;border-radius:2px}
+.hint{font-size:12.5px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap}
+
+/* tooltip */
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 11px;font-size:12.5px;max-width:280px;box-shadow:var(--shadow);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-weight:600;margin-bottom:3px}
+.tip div{opacity:.85}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(15,12,8,.35);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--surface);z-index:80;box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.drawer{visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s linear .25s}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.d-head{padding:18px 20px 12px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.d-nav{display:flex;align-items:center;gap:6px}
+.d-nav .grow{flex:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid var(--border)}
+.d-title{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;margin:0}
+.d-body{overflow-y:auto;padding:18px 20px 40px;-webkit-overflow-scrolling:touch}
+.d-sum{font-size:15.5px;color:var(--ink-2);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:0 0 18px;padding:12px 14px;background:var(--surface-2);border-radius:12px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.mini{position:relative;height:26px;margin:0 0 20px;border-radius:6px;background:var(--surface-2)}
+.mini .seg-bar{height:10px;margin-top:-5px}
+.mini-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin:-16px 0 20px}
+h3.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 0 10px}
+.wit{border-left:2px solid var(--border-2);padding:2px 0 2px 14px;margin:0 0 16px}
+.wit .meta{font-size:12.5px;color:var(--muted)}
+.wit .meta b{color:var(--ink);font-weight:600}
+.wit blockquote{margin:6px 0 4px;font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--ink)}
+.wit p{margin:4px 0;font-size:14px;color:var(--ink-2)}
+.wit a{font-size:12.5px}
+.wit.darby{border-left-color:var(--added)}
+.note{font-size:14px;color:var(--ink-2);background:var(--surface-2);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.d-foot{border-top:1px solid var(--border);padding:10px 20px;display:flex;gap:8px;font-size:12px;color:var(--muted);align-items:center}
+.handle{display:none}
+
+/* dialog */
+dialog{border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;max-width:640px;width:calc(100vw - 32px);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(15,12,8,.45)}
+.dlg{padding:24px 26px 20px}
+.dlg h2{font-family:var(--serif);font-size:30px;margin:0 0 10px;font-weight:600}
+.dlg p,.dlg li{font-size:14.5px;color:var(--ink-2)}
+.dlg table{border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.dlg td{padding:4px 12px 4px 0}
+.dlg .row-end{display:flex;justify-content:flex-end;margin-top:14px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:all .2s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:10px 0 50px;color:var(--muted);font-size:13px}
+footer p{margin:4px 0;max-width:820px}
+
+/* mobile */
+@media (max-width:760px){
+  :root{--row-h:42px}
+  .wrap{padding:0 16px}
+  header.top{padding-top:22px;padding-bottom:10px}
+  h1{font-size:34px}
+  .lede{font-size:14.5px}
+  .top-actions .txt{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat .n{font-size:26px}
+  .search{max-width:none;flex-basis:100%}
+  .toolbar .wrap{gap:8px}
+  .search kbd{display:none}
+  .toggles{display:none}
+  .seg{flex:1}
+  .seg button{flex:1;padding:0 6px}
+  .sel{flex:1}
+  .inner{min-width:0}
+  :root{--label-w:12px}
+  .grid-row{grid-template-columns:minmax(0,1fr)}
+  .lab{position:static;border-right:0!important}
+  .axis .lab,.lineage .lab,.events .lab{display:none}
+  .track{margin:0 12px}
+  .overlay{right:12px}
+  .row .lab{padding:9px 12px 0;font-size:13.5px}
+  .row .lab .nm{white-space:normal}
+  .row .track{height:20px}
+  .group .lab{padding:18px 12px 0}
+  .group .track{display:none}
+  .lineage .track{height:42px}
+  .events .track{height:22px}
+  .yr{display:none}
+  .lin{font-size:10.5px;padding:0 5px}
+  .toolbar{position:static}
+  .row .lab{font-size:12.5px;padding:0 10px}
+  .group .lab{font-size:17px;padding:12px 10px 4px}
+  .group .desc{display:none}
+  .chart-card{border-radius:14px;margin-left:-4px;margin-right:-4px}
+  .drawer{top:auto;left:0;width:100vw;height:86vh;border-radius:18px 18px 0 0;transform:translateY(105%);border-left:0;border-top:1px solid var(--border)}
+  .drawer.on{transform:none}
+  .handle{display:block;width:42px;height:5px;border-radius:3px;background:var(--border-2);margin:8px auto 0}
+  .d-title{font-size:26px}
+  .hint .kb{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .toolbar,.top-actions,.drawer,.scrim,.hint,.tip{display:none!important}
+  body{background:#fff}
+  .chart-card{border:0}
+  .inner{min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="top-row">
+    <div>
+      <p class="eyebrow">The Exclusive Brethren line, AD 33 to today</p>
+      <h1>Received, <em>dropped</em>, added</h1>
+      <p class="lede">Each bar is one doctrine. It begins at the first clear witness and runs for as long as the line that leads to the Kelly-Lowe-Glanton Brethren held it. Select a bar for the sources.</p>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="aboutBtn" aria-label="About and method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="txt">Method</span></button>
+      <button class="icon-btn" id="shareBtn" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="txt">Copy link</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+  <div class="stats" id="stats" role="group" aria-label="Filter by category"></div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search"><span class="sr-only">Search doctrines</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search doctrines, Fathers, Darby" autocomplete="off"><kbd>/</kbd>
+    </label>
+    <div class="seg" id="range" role="group" aria-label="Time range">
+      <button data-r="all" aria-pressed="true">All history</button>
+      <button data-r="1500">1500 to now</button>
+      <button data-r="1800">1800 to 1900</button>
+    </div>
+    <select class="sel" id="sort" aria-label="Sort">
+      <option value="lane">Group by category</option>
+      <option value="start">Sort by first witness</option>
+      <option value="name">Sort A to Z</option>
+    </select>
+    <span class="spacer"></span>
+    <div class="toggles">
+      <button class="chip" id="tStill" aria-pressed="true"><span class="dot"></span>Still held</button>
+      <button class="chip" id="tMarkers" aria-pressed="true"><span class="dot"></span>Councils and events</button>
+      <button class="chip" id="tYears" aria-pressed="true"><span class="dot"></span>Years</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw" style="background:var(--kept)"></i>Kept</span>
+    <span><i class="sw" style="background:var(--form)"></i>Form kept, meaning dropped</span>
+    <span><i class="sw" style="background:var(--dropped)"></i>Dropped</span>
+    <span><i class="sw" style="background:var(--added)"></i>Added</span>
+    <span><i class="lg-seed"></i>Light: first witness to definition</span>
+    <span><i class="lg-still"></i>Still held by the Catholic Church</span>
+  </div>
+  <section class="chart-card" aria-label="Doctrine timeline">
+    <div class="scroller" id="scroller"><div class="inner" id="chart"></div></div>
+    <div class="hint"><span>Select a bar for sources.</span><span class="kb"><kbd>/</kbd> search &nbsp;<kbd>↑</kbd><kbd>↓</kbd> move &nbsp;<kbd>Esc</kbd> close &nbsp;<kbd>T</kbd> theme</span></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Patristic texts link to New Advent; Darby's writings link to STEM Publishing, the Brethren's own library of his <i>Collected Writings</i> and <i>Letters</i>. Dates marked "c." are approximate.</p>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle" role="dialog">
+  <div class="handle"></div>
+  <div class="d-head">
+    <div class="d-nav">
+      <span class="badge" id="dBadge"></span><span class="grow"></span>
+      <button class="icon-btn" id="dPrev" aria-label="Previous doctrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="icon-btn" id="dNext" aria-label="Next doctrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="icon-btn" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <h2 class="d-title" id="dTitle"></h2>
+  </div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot"><span id="dPos"></span><span class="grow" style="flex:1"></span><button class="icon-btn" id="dCopy">Copy link to this doctrine</button></div>
+</aside>
+
+<dialog id="about">
+  <div class="dlg">
+    <h2>Method</h2>
+    <p>Each row is one doctrine. Its bar follows one line of descent: the Catholic Church in England, then the Church of England and Ireland, then Darby's Brethren from 1827, then the Exclusive Brethren from 1848 and the Kelly, Lowe and Glanton fellowships.</p>
+    <table>
+      <tr><td><i class="sw" style="display:inline-block;background:var(--kept)"></i></td><td><b>Kept.</b> Received from the early Church and still held.</td></tr>
+      <tr><td><i class="sw" style="display:inline-block;background:var(--form)"></i></td><td><b>Form kept.</b> The practice survives; its historic meaning was dropped.</td></tr>
+      <tr><td><i class="sw" style="display:inline-block;background:var(--dropped)"></i></td><td><b>Dropped.</b> The bar ends where this line gave it up. The dashed line shows it is still held by the Catholic Church.</td></tr>
+      <tr><td><i class="sw" style="display:inline-block;background:var(--added)"></i></td><td><b>Added.</b> No witness before the date shown.</td></tr>
+    </table>
+    <p>The light part of a bar runs from the first clear witness to the formal definition, the solid part from the definition on. The same rule is applied to every doctrine, so a doctrine defined late shows a long light seed rather than a late start.</p>
+    <p>The axis is true to scale. The gap before 1517 and 1827 is part of the evidence, so it is not compressed. Use "1500 to now" or "1800 to 1900" to see the crowded years.</p>
+    <p>Sources: the Fathers and councils in the Ante-Nicene and Nicene Fathers translations (New Advent); Darby from his <i>Collected Writings</i> and <i>Letters</i> (STEM Publishing).</p>
+    <div class="row-end"><button class="icon-btn" id="aboutClose">Close</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.TIMELINE, NOW = 2026;
+const LANE_ORDER = ["kept","form","dropped","added"];
+const COL = {kept:"var(--kept)",form:"var(--form)",dropped:"var(--dropped)",added:"var(--added)"};
+const SEED = {kept:"var(--kept-seed)",form:"var(--kept-seed)",dropped:"var(--dropped-seed)",added:"var(--added-seed)"};
+const RANGES = {all:[0,NOW],"1500":[1480,NOW],"1800":[1800,1900]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+
+const state = { lanes:new Set(LANE_ORDER), q:"", range:"all", sort:"lane", still:true, markers:true, years:true, sel:null };
+
+// restore from hash
+function readHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("r") && RANGES[p.get("r")]) state.range = p.get("r");
+  if (p.get("s")) state.sort = p.get("s");
+  if (p.get("q")) state.q = p.get("q");
+  if (p.get("l")) state.lanes = new Set(p.get("l").split(",").filter(x=>COL[x]));
+  state.sel = p.get("d") || null;
+}
+function writeHash(){
+  const p = new URLSearchParams();
+  if (state.sel) p.set("d",state.sel);
+  if (state.range!=="all") p.set("r",state.range);
+  if (state.sort!=="lane") p.set("s",state.sort);
+  if (state.q) p.set("q",state.q);
+  if (state.lanes.size!==4) p.set("l",[...state.lanes].join(","));
+  const h = p.toString();
+  history.replaceState(null,"",h?"#"+h:location.pathname+location.search);
+}
+
+// theme
+function applyTheme(t){ if(t) document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme; }
+applyTheme(store.get("theme"));
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n);
+}
+
+function haystack(d){
+  const parts=[d.name,d.summary,d.brethren,d.dropBy,d.startLabel,d.defLabel,d.endLabel];
+  (d.witnesses||[]).forEach(w=>parts.push(w.who,w.work,w.quote,w.text,w.date));
+  ["darby","darby2","darby3"].forEach(k=>{ if(d[k]) parts.push("Darby",d[k].work,d[k].quote,d[k].date); });
+  return parts.filter(Boolean).join(" ").toLowerCase();
+}
+D.doctrines.forEach(d=>d._h=haystack(d));
+
+function visible(){
+  const q=state.q.trim().toLowerCase();
+  let list = D.doctrines.filter(d=>state.lanes.has(d.lane) && (!q || q.split(/\s+/).every(t=>d._h.includes(t))));
+  if (state.sort==="start") list.sort((a,b)=>a.start-b.start);
+  else if (state.sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>LANE_ORDER.indexOf(a.lane)-LANE_ORDER.indexOf(b.lane) || a.start-b.start);
+  return list;
+}
+
+function pct(y){ const [a,b]=RANGES[state.range]; return (y-a)/(b-a)*100; }
+function fmtYear(y){ return y<=0?"AD 1":String(y); }
+function ticks(){
+  const [a,b]=RANGES[state.range], span=b-a;
+  const narrow = innerWidth<760; const step = span>1200?(narrow?500:250): span>400?(narrow?250:100): span>150?(narrow?50:25):(narrow?20:10);
+  const out=[]; let y=Math.ceil(a/step)*step; if(state.range==="all") out.push(0);
+  for(;y<=b;y+=step) if(y>0||state.range!=="all") out.push(y);
+  return [...new Set(out)];
+}
+
+function hl(text){
+  const q=state.q.trim(); if(!q) return esc(text);
+  let s=esc(text); q.split(/\s+/).filter(Boolean).forEach(t=>{ s=s.replace(new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>"); });
+  return s;
+}
+
+function bars(d, mini){
+  const L=x=>Math.max(-5,Math.min(105,pct(x)));
+  const w=(a,b)=>Math.max(0.35,L(b)-L(a));
+  let h="";
+  const solid=COL[d.lane==="form"?"kept":d.lane], seed=SEED[d.lane];
+  const defY = d.def && d.def>d.start ? d.def : null;
+  const endY = (d.lane==="dropped"||d.lane==="form"||d.special==="revived") ? d.end : NOW;
+  const solidFrom = defY && defY<endY ? defY : d.start;
+  if (defY && defY<endY) h+=`<i class="seg-bar seed" style="left:${L(d.start)}%;width:${w(d.start,defY)}%;background:${seed}"></i>`;
+  h+=`<i class="seg-bar solid ${defY&&defY<endY?"joined":""} ${d.approx?"fade":""}" style="left:${L(solidFrom)}%;width:${w(solidFrom,endY)}%;background:${solid}"></i>`;
+  if (d.lane==="form") h+=`<i class="seg-bar" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%;background:var(--form);border-radius:0 4px 4px 0"></i>`;
+  if (d.special==="revived") h+=`<i class="seg-bar" style="left:${L(d.revived)}%;width:${w(d.revived,NOW)}%;background:${solid}"></i>`;
+  if (d.lane==="dropped" && (state.still||mini)) h+=`<i class="still" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%"></i>`;
+  if (!mini && state.years){
+    const sp=pct(d.start);
+    if (sp>4 && sp<100) h+=`<span class="yr" style="left:${sp}%">${d.start}</span>`;
+    else if (sp<=4 && endY<RANGES[state.range][1] && pct(endY)<92 && pct(endY)>0 && d.lane==="dropped") {}
+    if ((d.lane==="dropped") && pct(d.end)>0 && pct(d.end)<93 && !state.still) h+=`<span class="yr end" style="left:${pct(d.end)}%">${d.approx?"":d.end}</span>`;
+  }
+  return h;
+}
+
+function render(){
+  const list=visible(), chart=$("#chart");
+  const counts={}; LANE_ORDER.forEach(l=>counts[l]=D.doctrines.filter(d=>d.lane===l).length);
+  $("#stats").innerHTML = LANE_ORDER.map(l=>`<button class="stat" data-l="${l}" aria-pressed="${state.lanes.has(l)}"><div class="n">${counts[l]}</div><div class="l"><i class="sw" style="background:${COL[l]}"></i>${D.lanes[l].label}</div></button>`).join("");
+  let h="";
+  h+=`<div class="grid-row axis"><div class="lab">Doctrine</div><div class="track">${ticks().map((t,i)=>`<span class="tick ${pct(t)<3?"first":""}" style="left:${pct(t)}%;${pct(t)>97?"transform:translateX(-100%)":""}">${fmtYear(t)}</span>`).join("")}</div></div>`;
+  { let last=-99; const evs=state.markers?D.markers.map(m=>{const p=pct(m.year); if(p<=0||p>=100||p-last<(innerWidth<760?22:9)) return ""; last=p; const c=p<4?"l":p>90?"r":""; return `<span class="ev ${c}" style="left:${p}%">${esc(m.label)} ${m.year}</span>`}).join(""):"";
+  h+=`<div class="grid-row events"><div class="lab"></div><div class="track">${evs}</div></div>`; }
+  h+=`<div class="grid-row lineage"><div class="lab">Line of descent</div><div class="track">${D.lineage.map(s=>{const a=Math.max(0,pct(s.from)),b=Math.min(100,pct(s.to)); if(b<=0||a>=100) return ""; return `<span class="lin" style="left:calc(${a}% + 2px);width:calc(${b-a}% - 4px)" data-tip="${esc(s.label)}|${esc(s.from+" to "+(s.to>=NOW?"today":s.to))}. ${esc(s.detail)}">${esc(s.label)}</span>`}).join("")}</div></div>`;
+  if (!list.length) h+=`<div class="empty">No doctrines match. <button class="icon-btn" id="clearQ" style="margin-left:8px">Clear filters</button></div>`;
+  let lastLane=null;
+  list.forEach(d=>{
+    if (state.sort==="lane" && d.lane!==lastLane){
+      lastLane=d.lane; const n=list.filter(x=>x.lane===d.lane).length;
+      h+=`<div class="grid-row group"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i>${D.lanes[d.lane].label}<span class="cnt">${n}</span></div><div class="track"><div class="desc">${esc(D.lanes[d.lane].desc)}</div></div></div>`;
+    }
+    h+=`<div class="grid-row row ${state.sel===d.id?"sel":""}" role="button" tabindex="0" data-id="${d.id}" aria-label="${esc(d.name)}. ${esc(D.lanes[d.lane].short)}. ${esc(d.startLabel)}"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i><span class="nm">${hl(d.name)}</span></div><div class="track">${bars(d)}</div></div>`;
+  });
+  h+=`<div class="overlay" style="display:${state.markers?"block":"none"}">${D.markers.map(m=>{const p=pct(m.year); return p>0&&p<100?`<span class="marker" style="left:${p}%"></span>`:""}).join("")}</div>`;
+  chart.innerHTML=h;
+  document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===state.range));
+  $("#sort").value=state.sort; if($("#q").value!==state.q) $("#q").value=state.q;
+  $("#tStill").setAttribute("aria-pressed",state.still);
+  $("#tMarkers").setAttribute("aria-pressed",state.markers);
+  $("#tYears").setAttribute("aria-pressed",state.years);
+  writeHash();
+}
+
+// drawer
+function witnessHTML(w,cls){
+  return `<div class="wit ${cls||""}"><div class="meta"><b>${esc(w.who||"Darby")}</b>${w.work?", <i>"+esc(w.work)+"</i>":""} <span>· ${esc(w.date||"")}</span></div>${w.quote?`<blockquote>“${esc(w.quote)}”</blockquote>`:""}${w.text?`<p>${esc(w.text)}</p>`:""}${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">Read the source ↗</a>`:""}</div>`;
+}
+function openDoc(id,focus){
+  const d=D.doctrines.find(x=>x.id===id); if(!d) return;
+  state.sel=id; const list=visible(); const i=list.findIndex(x=>x.id===id);
+  $("#dBadge").innerHTML=`<i class="sw" style="background:${COL[d.lane]}"></i>${esc(D.lanes[d.lane].label)}`;
+  $("#dTitle").textContent=d.name;
+  const saved=state.range; state.range="all";
+  let facts=`<dt>First witness</dt><dd>${esc(d.startLabel)}</dd>`;
+  if(d.defLabel) facts+=`<dt>Defined</dt><dd>${esc(d.defLabel)}</dd>`;
+  if(d.lane==="dropped") facts+=`<dt>Dropped</dt><dd>${esc(d.endLabel)}</dd>`;
+  if(d.lane==="form") facts+=`<dt>Meaning dropped</dt><dd>${esc(d.endLabel)}</dd>`;
+  if(d.special==="revived") facts+=`<dt>Set aside</dt><dd>${esc(d.endLabel)}</dd><dt>Revived</dt><dd>1820s, Darby</dd>`;
+  let b=`<p class="d-sum">${esc(d.summary)}</p><dl class="facts">${facts}</dl><div class="mini">${bars(d,true)}</div><div class="mini-ax"><span>AD 1</span><span>500</span><span>1000</span><span>1500</span><span>2026</span></div>`;
+  state.range=saved;
+  if (d.witnesses && d.witnesses.length) b+=`<h3 class="sec">${d.lane==="added"?"Witnesses":"Early witnesses"}</h3>`+d.witnesses.map(w=>witnessHTML(w)).join("");
+  const dz=["darby","darby2","darby3"].filter(k=>d[k]);
+  if (dz.length) b+=`<h3 class="sec">Darby in his own words</h3>`+dz.map(k=>witnessHTML(Object.assign({who:"J. N. Darby"},d[k]),"darby")).join("");
+  if (d.dropBy) b+=`<h3 class="sec">Who dropped it</h3><p class="note">${esc(d.dropBy)}</p>`;
+  if (d.noBefore) b+=`<p class="note">${esc(d.noBefore)}</p>`;
+  b+=`<h3 class="sec">Brethren position</h3><p class="note">${esc(d.brethren)}</p>`;
+  $("#dBody").innerHTML=b; $("#dBody").scrollTop=0;
+  $("#dPos").textContent = i>=0 ? `${i+1} of ${list.length}` : "";
+  $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
+  if (matchMedia("(max-width:760px)").matches) $("#scrim").classList.add("on");
+  document.querySelectorAll(".row").forEach(r=>r.classList.toggle("sel",r.dataset.id===id));
+  const row=document.querySelector(`.row[data-id="${id}"]`);
+  if(row){ row.scrollIntoView({block:"nearest",behavior:"smooth"}); if(focus) row.focus({preventScroll:true}); }
+  writeHash();
+}
+function closeDoc(){
+  state.sel=null; $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); $("#scrim").classList.remove("on");
+  document.querySelectorAll(".row.sel").forEach(r=>r.classList.remove("sel")); writeHash();
+}
+function step(n){
+  const list=visible(); if(!list.length) return;
+  let i=list.findIndex(x=>x.id===state.sel); i = i<0?0:(i+n+list.length)%list.length;
+  openDoc(list[i].id,true);
+}
+
+// tooltip
+const tip=$("#tip");
+function showTip(e,html){ tip.innerHTML=html; tip.classList.add("on"); moveTip(e); }
+function moveTip(e){ const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10), y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16; tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.classList.remove("on"); }
+const canHover = matchMedia("(hover:hover)").matches;
+$("#chart").addEventListener("mousemove",e=>{
+  if(!canHover) return;
+  const lin=e.target.closest(".lin"); if(lin){ const [a,b]=lin.dataset.tip.split("|"); showTip(e,`<b>${a}</b><div>${b}</div>`); return; }
+  const r=e.target.closest(".row"); if(!r || !e.target.closest(".track")) return hideTip();
+  const d=D.doctrines.find(x=>x.id===r.dataset.id);
+  let s=`First witness: ${esc(d.startLabel)}`; if(d.defLabel) s+=`<br>Defined: ${esc(d.defLabel)}`; if(d.lane==="dropped"||d.lane==="form") s+=`<br>${d.lane==="form"?"Meaning dropped":"Dropped"}: ${esc(d.endLabel)}`;
+  showTip(e,`<b>${esc(d.name)}</b><div>${s}</div>`);
+});
+$("#chart").addEventListener("mouseleave",hideTip);
+
+// events
+$("#chart").addEventListener("click",e=>{
+  if(e.target.id==="clearQ"){ state.q=""; state.lanes=new Set(LANE_ORDER); render(); return; }
+  const r=e.target.closest(".row"); if(r){ hideTip(); openDoc(r.dataset.id); }
+});
+$("#chart").addEventListener("keydown",e=>{
+  const r=e.target.closest(".row"); if(!r) return;
+  if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDoc(r.dataset.id); }
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); const rows=[...document.querySelectorAll(".row")]; const i=rows.indexOf(r)+(e.key==="ArrowDown"?1:-1); if(rows[i]){ rows[i].focus(); if(state.sel) openDoc(rows[i].dataset.id); } }
+});
+$("#stats").addEventListener("click",e=>{
+  const b=e.target.closest(".stat"); if(!b) return; const l=b.dataset.l;
+  if (state.lanes.size===4) state.lanes=new Set([l]);
+  else if (state.lanes.has(l)) { state.lanes.delete(l); if(!state.lanes.size) state.lanes=new Set(LANE_ORDER); }
+  else state.lanes.add(l);
+  render();
+});
+let qT; $("#q").addEventListener("input",e=>{ clearTimeout(qT); qT=setTimeout(()=>{ state.q=e.target.value; render(); },120); });
+$("#range").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; state.range=b.dataset.r; render(); $("#scroller").scrollLeft=0; });
+$("#sort").addEventListener("change",e=>{ state.sort=e.target.value; render(); });
+$("#tStill").onclick=()=>{ state.still=!state.still; render(); };
+$("#tMarkers").onclick=()=>{ state.markers=!state.markers; render(); };
+$("#tYears").onclick=()=>{ state.years=!state.years; render(); };
+$("#themeBtn").onclick=toggleTheme;
+$("#dClose").onclick=closeDoc; $("#scrim").onclick=closeDoc;
+$("#dPrev").onclick=()=>step(-1); $("#dNext").onclick=()=>step(1);
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),1800); }
+async function copy(u){ try{ await navigator.clipboard.writeText(u); toast("Link copied"); }catch(e){ prompt("Copy this link",u); } }
+$("#shareBtn").onclick=()=>copy(location.href);
+$("#dCopy").onclick=()=>copy(location.href);
+const about=$("#about"); $("#aboutBtn").onclick=()=>about.showModal(); $("#aboutClose").onclick=()=>about.close();
+about.addEventListener("click",e=>{ if(e.target===about) about.close(); });
+document.addEventListener("keydown",e=>{
+  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="Escape"){ if(typing){ document.activeElement.blur(); return; } if(state.sel) closeDoc(); return; }
+  if(typing || e.metaKey || e.ctrlKey || e.altKey || about.open) return;
+  if(e.key==="/"){ e.preventDefault(); $("#q").focus(); }
+  else if(e.key==="t"||e.key==="T") toggleTheme();
+  else if(state.sel && (e.key==="ArrowRight"||e.key==="j")) step(1);
+  else if(state.sel && (e.key==="ArrowLeft"||e.key==="k")) step(-1);
+});
+// swipe down to close sheet on mobile
+let y0=null; const dr=$("#drawer");
+dr.addEventListener("touchstart",e=>{ if($("#dBody").scrollTop<=0) y0=e.touches[0].clientY; },{passive:true});
+dr.addEventListener("touchend",e=>{ if(y0!==null && e.changedTouches[0].clientY-y0>90) closeDoc(); y0=null; });
+window.addEventListener("hashchange",()=>{ let wasNarrow=innerWidth<760; addEventListener('resize',()=>{const n=innerWidth<760; if(n!==wasNarrow){wasNarrow=n; render();}});
+readHash(); render(); if(state.sel) openDoc(state.sel); else closeDoc(); });
+
+let wasNarrow=innerWidth<760; addEventListener('resize',()=>{const n=innerWidth<760; if(n!==wasNarrow){wasNarrow=n; render();}});
+readHash(); render(); if(state.sel) openDoc(state.sel);
+})();
+</script>
+</body>
+</html>
