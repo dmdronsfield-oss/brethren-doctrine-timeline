@@ -10,7 +10,7 @@ window.TIMELINE = {
   lanes: {
     kept:    { label: "Received and kept", short: "Kept", desc: "Ancient doctrines the Brethren still hold, received through the Church." },
     form:    { label: "Kept in form only", short: "Form only", desc: "The practice survives but its historic meaning was dropped." },
-    dropped: { label: "Received, dropped", short: "Dropped", desc: "Held from the early centuries; abandoned in this line. The dashed line shows the doctrine still held by the Catholic Church." },
+    dropped: { label: "Received, dropped", short: "Dropped", desc: "Held from the early centuries; abandoned in this line. Sorted by when each was dropped. The dashed line shows the doctrine still held by the Catholic Church." },
     added:   { label: "Added", short: "Added", desc: "No witness before the date shown." }
   },
   markers: [

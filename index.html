@@ -115,6 +115,8 @@ kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--border-2);bord
 .group .track{height:auto}
 .group .lab .cnt{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400}
 .group .desc{position:relative;padding:16px 14px 6px;font-size:12.5px;color:var(--muted)}
+.sub .lab{padding:10px 14px 2px 31px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sub .track{height:auto}
 .row{cursor:pointer;border-top:1px solid transparent}
 .row:hover .lab,.row:hover .track{background-image:linear-gradient(var(--hover),var(--hover))}
 .row.sel .lab,.row.sel .track{background-image:linear-gradient(var(--sel),var(--sel))}
@@ -217,6 +219,8 @@ footer p{margin:4px 0;max-width:820px}
   .row .track{height:20px}
   .group .lab{padding:18px 12px 0}
   .group .track{display:none}
+  .sub .track{display:none}
+  .sub .lab{padding:12px 12px 0 30px}
   .lineage .track{height:42px}
   .events .track{height:22px}
   .yr{display:none}
@@ -392,7 +396,7 @@ function visible(){
   let list = D.doctrines.filter(d=>state.lanes.has(d.lane) && (!q || q.split(/\s+/).every(t=>d._h.includes(t))));
   if (state.sort==="start") list.sort((a,b)=>a.start-b.start);
   else if (state.sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
-  else list.sort((a,b)=>LANE_ORDER.indexOf(a.lane)-LANE_ORDER.indexOf(b.lane) || a.start-b.start);
+  else list.sort((a,b)=>LANE_ORDER.indexOf(a.lane)-LANE_ORDER.indexOf(b.lane) || (a.lane==="dropped"?(a.end-b.end):0) || a.start-b.start);
   return list;
 }
 
@@ -444,11 +448,15 @@ function render(){
   h+=`<div class="grid-row events"><div class="lab"></div><div class="track">${evs}</div></div>`; }
   h+=`<div class="grid-row lineage"><div class="lab">Line of descent</div><div class="track">${D.lineage.map(s=>{const a=Math.max(0,pct(s.from)),b=Math.min(100,pct(s.to)); if(b<=0||a>=100) return ""; return `<span class="lin" style="left:calc(${a}% + 2px);width:calc(${b-a}% - 4px)" data-tip="${esc(s.label)}|${esc(s.from+" to "+(s.to>=NOW?"today":s.to))}. ${esc(s.detail)}">${esc(s.label)}</span>`}).join("")}</div></div>`;
   if (!list.length) h+=`<div class="empty">No doctrines match. <button class="icon-btn" id="clearQ" style="margin-left:8px">Clear filters</button></div>`;
-  let lastLane=null;
+  let lastLane=null, lastEra=null;
   list.forEach(d=>{
     if (state.sort==="lane" && d.lane!==lastLane){
       lastLane=d.lane; const n=list.filter(x=>x.lane===d.lane).length;
       h+=`<div class="grid-row group"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i>${D.lanes[d.lane].label}<span class="cnt">${n}</span></div><div class="track"><div class="desc">${esc(D.lanes[d.lane].desc)}</div></div></div>`;
+    }
+    if (state.sort==="lane" && d.lane==="dropped"){
+      const era = d.end>=1827?"By Darby, from 1827":d.end>=1700?"Gradually":"At the Reformation";
+      if (era!==lastEra){ lastEra=era; h+=`<div class="grid-row sub"><div class="lab">${era}</div><div class="track"></div></div>`; }
     }
     h+=`<div class="grid-row row ${state.sel===d.id?"sel":""}" role="button" tabindex="0" data-id="${d.id}" aria-label="${esc(d.name)}. ${esc(D.lanes[d.lane].short)}. ${esc(d.startLabel)}"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i><span class="nm">${hl(d.name)}</span></div><div class="track">${bars(d)}</div></div>`;
   });
