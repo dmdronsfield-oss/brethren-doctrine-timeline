@@ -327,15 +327,15 @@ window.TIMELINE = {
     },
     {
       "id": "creeds",
-      "name": "The creeds",
-      "lane": "form",
+      "name": "The creeds, said and held as a rule of faith",
+      "lane": "dropped",
       "start": 200,
       "def": 381,
       "end": 1827,
       "startLabel": "c. 200, Old Roman Creed",
       "defLabel": "325 and 381",
-      "endLabel": "1820s, set aside",
-      "summary": "The content of the creeds is held; the creeds themselves are never said and have no authority.",
+      "endLabel": "1827, Darby",
+      "summary": "The Church says the creeds in worship and holds them as the rule of faith. The Brethren believe what the creeds say, but never say them and give them no authority.",
       "witnesses": [
         {
           "date": "c. 200",
@@ -351,7 +351,10 @@ window.TIMELINE = {
           "url": "https://www.newadvent.org/fathers/3808.htm"
         }
       ],
-      "brethren": "The doctrine of the creeds is held. The creeds as a rule of faith are set aside."
+      "brethren": "The content is held (see the rest of the Creed); the creeds are not said and carry no authority.",
+      "firstDrop": 1650,
+      "firstDropLabel": "c. 1650, the Quakers",
+      "dropBy": "The Quakers set creeds aside about 1650. The Church of England said the Apostles' and Nicene Creeds at every Morning Prayer and Communion. Darby left that use behind in 1827."
     },
     {
       "id": "real-presence",
@@ -1466,9 +1469,10 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
-      "P",
+      "N",
       {
-        "4": "Content held; creeds not said and carry no authority."
+        "3": "Reformed churches use the creeds and add their own confessions.",
+        "4": "Content held; creeds not said and given no authority."
       }
     ],
     "sacrifice": [

@@ -37,6 +37,7 @@
   }
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
@@ -82,6 +83,11 @@ kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--border-2);bord
 .sel{height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:0 10px;font-size:13px}
 .spacer{flex:1}
 .toggles{display:flex;gap:6px}
+.switch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.switch .knob{position:relative;width:30px;height:18px;border-radius:9px;background:var(--border-2);transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.switch[aria-checked="true"] .knob{background:var(--late)}
+.switch[aria-checked="true"] .knob::after{transform:translateX(12px)}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;cursor:pointer;color:var(--ink-2)}
 .chip[aria-pressed="true"]{border-color:var(--ink-2);color:var(--ink)}
 .chip .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
@@ -271,6 +277,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
   .seg{flex:1}
   .seg button{flex:1;padding:0 6px}
   .sel{flex:1}
+  .switch{flex:1 1 100%;justify-content:center}
   .inner{min-width:0}
   :root{--label-w:12px}
   .grid-row{grid-template-columns:minmax(0,1fr)}
@@ -359,6 +366,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
       <option value="start">Sort by first witness</option>
       <option value="name">Sort A to Z</option>
     </select>
+    <button class="switch" id="tLate" role="switch" aria-checked="false"><span class="knob"></span>Late Catholic definitions</button>
     <span class="spacer"></span>
     <div class="toggles">
       <button class="chip" id="tStill" aria-pressed="true"><span class="dot"></span>Still held</button>
@@ -592,6 +600,7 @@ function render(){
   document.querySelectorAll("#view button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===state.view));
   document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===state.range));
   $("#sort").value=state.sort; if($("#q").value!==state.q) $("#q").value=state.q;
+  $("#tLate").setAttribute("aria-checked",state.lanes.has("late"));
   $("#tStill").setAttribute("aria-pressed",state.still);
   $("#tMarkers").setAttribute("aria-pressed",state.markers);
   $("#tYears").setAttribute("aria-pressed",state.years);
@@ -742,6 +751,7 @@ $("#stats").addEventListener("click",e=>{
 let qT; $("#q").addEventListener("input",e=>{ clearTimeout(qT); qT=setTimeout(()=>{ state.q=e.target.value; render(); },120); });
 $("#range").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; state.range=b.dataset.r; render(); $("#scroller").scrollLeft=0; });
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; render(); });
+$("#tLate").onclick=()=>{ state.lanes.has("late")?state.lanes.delete("late"):state.lanes.add("late"); render(); if(state.lanes.has("late")) toast("Late Catholic definitions shown at the foot of the list"); };
 $("#tStill").onclick=()=>{ state.still=!state.still; render(); };
 $("#tMarkers").onclick=()=>{ state.markers=!state.markers; render(); };
 $("#tYears").onclick=()=>{ state.years=!state.years; render(); };
