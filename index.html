@@ -190,6 +190,61 @@ dialog::backdrop{background:rgba(15,12,8,.45)}
 footer{padding:10px 0 50px;color:var(--muted);font-size:13px}
 footer p{margin:4px 0;max-width:820px}
 
+/* narrative, summary, probe, tour, compare */
+.intro{max-width:780px;margin:14px 0 0}
+.intro p{margin:0 0 10px;font-size:16.5px;color:var(--ink-2)}
+.intro p:last-child{font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--ink);font-style:italic}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;font-size:14px}
+.btn-primary:hover{opacity:.9}
+.btn-primary svg{width:16px;height:16px}
+.summary{font-size:14.5px;color:var(--ink-2);margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
+.summary b{color:var(--ink);font-weight:600}
+.probe{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.probe label{font-size:13px;color:var(--muted);white-space:nowrap}
+.probe input[type=range]{flex:1 1 220px;accent-color:var(--accent);min-width:160px}
+.probe .yv{font-family:var(--serif);font-size:24px;font-weight:600;min-width:84px;font-variant-numeric:tabular-nums}
+.probe .pc{font-size:13px;color:var(--ink-2)}
+.probe .pc b{font-weight:600;color:var(--ink)}
+.probe .icon-btn{height:32px;min-width:32px;padding:0 10px}
+.row.off{opacity:.22}
+.row{transition:opacity .2s}
+.probe-line{position:absolute;top:0;bottom:0;border-left:2px solid var(--accent);z-index:2}
+.probe-line span{position:absolute;top:2px;left:4px;font-size:11px;font-weight:600;color:var(--accent);background:var(--surface);padding:0 4px;border-radius:4px;font-variant-numeric:tabular-nums}
+.tour{display:none;padding:16px 18px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.tour.on{display:block}
+.tour-top{display:flex;align-items:center;gap:10px}
+.tour-step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tour h3{font-family:var(--serif);font-size:26px;font-weight:600;margin:4px 0 6px}
+.tour p{margin:0;font-size:15px;color:var(--ink-2);max-width:820px}
+.tour-nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.dots{display:flex;gap:5px;flex:1}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--border-2)}
+.dots i.on{background:var(--accent)}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:center}
+.cmp th{font-size:12px;font-weight:600;color:var(--muted);position:sticky;top:0;background:var(--surface);letter-spacing:.02em}
+.cmp th:first-child,.cmp td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+.cmp td:first-child{font-weight:500;min-width:200px}
+.cmp tr.grp td{font-family:var(--serif);font-size:18px;font-weight:600;text-align:left;padding-top:16px;border-bottom:0}
+.cmp tbody tr.r{cursor:pointer}
+.cmp tr.sel td{background-image:linear-gradient(var(--sel),var(--sel))}
+.cmp tbody tr.r:hover td{background-image:linear-gradient(var(--hover),var(--hover))}
+.cmp .eb{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.cmp th.eb{color:var(--accent)}
+.mk{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.mk.Y{background:var(--ink)}
+.mk.P{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1.5px solid var(--ink)}
+.mk.N{border:1.5px solid var(--muted);opacity:.7}
+.cmp-legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--border)}
+.cmp-legend span{display:inline-flex;gap:6px;align-items:center}
+.trad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.trad div{background:var(--surface-2);border-radius:10px;padding:8px 6px;text-align:center;font-size:11.5px;color:var(--ink-2)}
+.trad div.eb{outline:1.5px solid var(--accent)}
+.trad .mk{margin-bottom:4px}
+.trad-notes{font-size:13px;color:var(--ink-2);margin:6px 0 0;padding-left:18px}
+
 /* mobile */
 @media (max-width:760px){
   :root{--row-h:42px}
@@ -235,6 +290,17 @@ footer p{margin:4px 0;max-width:820px}
   .handle{display:block;width:42px;height:5px;border-radius:3px;background:var(--border-2);margin:8px auto 0}
   .d-title{font-size:26px}
   .hint .kb{display:none}
+  .intro p{font-size:15px}
+  .intro p:last-child{font-size:19px}
+  .probe{padding:10px 12px;gap:8px}
+  .probe .yv{font-size:20px;min-width:64px}
+  .probe label{display:none}
+  .probe-line span{display:none}
+  .tour{padding:14px 12px}
+  .tour h3{font-size:22px}
+  .cmp td:first-child{min-width:130px;max-width:150px;font-size:12.5px}
+  .cmp th,.cmp td{padding:8px 5px}
+  .trad div{font-size:10.5px;padding:7px 3px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
@@ -251,7 +317,8 @@ footer p{margin:4px 0;max-width:820px}
     <div>
       <p class="eyebrow">The Exclusive Brethren line, AD 33 to today</p>
       <h1>Received, <em>dropped</em>, added</h1>
-      <p class="lede">Each bar is one doctrine. It begins at the first clear witness and runs for as long as the line that leads to the Kelly-Lowe-Glanton Brethren held it. Select a bar for the sources.</p>
+      <div class="intro" id="intro"></div>
+      <div class="cta-row"><button class="btn-primary" id="tourBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Walk through it</button><span style="font-size:13px;color:var(--muted)">Six steps, about two minutes</span></div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="aboutBtn" aria-label="About and method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="txt">Method</span></button>
@@ -259,6 +326,7 @@ footer p{margin:4px 0;max-width:820px}
       <button class="icon-btn" id="themeBtn" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
+  <p class="summary" id="summary"></p>
   <div class="stats" id="stats" role="group" aria-label="Filter by category"></div>
 </header>
 
@@ -268,6 +336,10 @@ footer p{margin:4px 0;max-width:820px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search doctrines, Fathers, Darby" autocomplete="off"><kbd>/</kbd>
     </label>
+    <div class="seg" id="view" role="group" aria-label="View">
+      <button data-v="timeline" aria-pressed="true">Timeline</button>
+      <button data-v="compare">Compare</button>
+    </div>
     <div class="seg" id="range" role="group" aria-label="Time range">
       <button data-r="all" aria-pressed="true">All history</button>
       <button data-r="1500">1500 to now</button>
@@ -297,8 +369,17 @@ footer p{margin:4px 0;max-width:820px}
     <span><i class="lg-still"></i>Still held by the Catholic Church</span>
   </div>
   <section class="chart-card" aria-label="Doctrine timeline">
+    <div class="tour" id="tour" aria-live="polite"></div>
+    <div class="probe" id="probe">
+      <label for="yr">What this line held in</label>
+      <span class="yv" id="yv">Any year</span>
+      <input type="range" id="yr" min="33" max="2026" step="1" value="2026" aria-label="Year">
+      <span class="pc" id="pc">Drag to choose a year</span>
+      <button class="icon-btn" id="yrClear" aria-label="Clear year" hidden>Clear</button>
+    </div>
     <div class="scroller" id="scroller"><div class="inner" id="chart"></div></div>
-    <div class="hint"><span>Select a bar for sources.</span><span class="kb"><kbd>/</kbd> search &nbsp;<kbd>↑</kbd><kbd>↓</kbd> move &nbsp;<kbd>Esc</kbd> close &nbsp;<kbd>T</kbd> theme</span></div>
+    <div id="cmpView" hidden></div>
+    <div class="hint"><span id="hintTxt">Select a bar for sources.</span><span class="kb"><kbd>/</kbd> search &nbsp;<kbd>↑</kbd><kbd>↓</kbd> move &nbsp;<kbd>Esc</kbd> close &nbsp;<kbd>T</kbd> theme</span></div>
   </section>
 </main>
 
@@ -329,7 +410,7 @@ footer p{margin:4px 0;max-width:820px}
     <p>Each row is one doctrine. Its bar follows one line of descent: the Catholic Church in England, then the Church of England and Ireland, then Darby's Brethren from 1827, then the Exclusive Brethren from 1848 and the Kelly, Lowe and Glanton fellowships.</p>
     <table>
       <tr><td><i class="sw" style="display:inline-block;background:var(--kept)"></i></td><td><b>Kept.</b> Received from the early Church and still held.</td></tr>
-      <tr><td><i class="sw" style="display:inline-block;background:var(--form)"></i></td><td><b>Form kept.</b> The practice survives; its historic meaning was dropped.</td></tr>
+      <tr><td><i class="sw" style="display:inline-block;background:var(--form)"></i></td><td><b>Form kept, meaning dropped.</b> The practice survives; its historic meaning was dropped.</td></tr>
       <tr><td><i class="sw" style="display:inline-block;background:var(--dropped)"></i></td><td><b>Dropped.</b> The bar ends where this line gave it up. The dashed line shows it is still held by the Catholic Church.</td></tr>
       <tr><td><i class="sw" style="display:inline-block;background:var(--added)"></i></td><td><b>Added.</b> No witness before the date shown.</td></tr>
     </table>
@@ -353,7 +434,23 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
 
-const state = { lanes:new Set(LANE_ORDER), q:"", range:"all", sort:"lane", still:true, markers:true, years:true, sel:null };
+const state = { lanes:new Set(LANE_ORDER), q:"", range:"all", sort:"lane", still:true, markers:true, years:true, sel:null, view:"timeline", year:null, hl:null, tour:-1 };
+const key = d => d.revived || d.start;
+function held(d,y){
+  if (y<d.start) return false;
+  if (d.revived) return y<d.end || y>=d.revived;
+  if (d.lane==="dropped") return y<d.end;
+  return true;
+}
+function hlSet(spec){
+  if(!spec) return null; const set=new Set();
+  spec.split(",").forEach(t=>{
+    let m;
+    if((m=t.match(/^lane:(\w+)$/))) D.doctrines.filter(d=>d.lane===m[1]).forEach(d=>set.add(d.id));
+    else if((m=t.match(/^(\w+)(<|>=)(\d+)$/))) D.doctrines.filter(d=>d.lane===m[1]).forEach(d=>{ const v=m[1]==="dropped"?d.end:key(d); if(m[2]==="<"?v<+m[3]:v>=+m[3]) set.add(d.id); });
+  });
+  return set;
+}
 
 // restore from hash
 function readHash(){
@@ -363,6 +460,8 @@ function readHash(){
   if (p.get("q")) state.q = p.get("q");
   if (p.get("l")) state.lanes = new Set(p.get("l").split(",").filter(x=>COL[x]));
   state.sel = p.get("d") || null;
+  state.view = p.get("v")==="compare"?"compare":"timeline";
+  state.year = p.get("y")?Math.max(33,Math.min(2026,+p.get("y"))):null;
 }
 function writeHash(){
   const p = new URLSearchParams();
@@ -371,6 +470,8 @@ function writeHash(){
   if (state.sort!=="lane") p.set("s",state.sort);
   if (state.q) p.set("q",state.q);
   if (state.lanes.size!==4) p.set("l",[...state.lanes].join(","));
+  if (state.view!=="timeline") p.set("v",state.view);
+  if (state.year!=null && state.tour<0) p.set("y",state.year);
   const h = p.toString();
   history.replaceState(null,"",h?"#"+h:location.pathname+location.search);
 }
@@ -394,9 +495,9 @@ D.doctrines.forEach(d=>d._h=haystack(d));
 function visible(){
   const q=state.q.trim().toLowerCase();
   let list = D.doctrines.filter(d=>state.lanes.has(d.lane) && (!q || q.split(/\s+/).every(t=>d._h.includes(t))));
-  if (state.sort==="start") list.sort((a,b)=>a.start-b.start);
+  if (state.sort==="start") list.sort((a,b)=>key(a)-key(b));
   else if (state.sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
-  else list.sort((a,b)=>LANE_ORDER.indexOf(a.lane)-LANE_ORDER.indexOf(b.lane) || (a.lane==="dropped"?(a.end-b.end):0) || a.start-b.start);
+  else list.sort((a,b)=>LANE_ORDER.indexOf(a.lane)-LANE_ORDER.indexOf(b.lane) || (a.lane==="dropped"?(a.end-b.end):0) || key(a)-key(b));
   return list;
 }
 
@@ -425,7 +526,7 @@ function bars(d, mini){
   const endY = (d.lane==="dropped"||d.lane==="form"||d.special==="revived") ? d.end : NOW;
   const solidFrom = defY && defY<endY ? defY : d.start;
   if (defY && defY<endY) h+=`<i class="seg-bar seed" style="left:${L(d.start)}%;width:${w(d.start,defY)}%;background:${seed}"></i>`;
-  h+=`<i class="seg-bar solid ${defY&&defY<endY?"joined":""} ${d.approx?"fade":""}" style="left:${L(solidFrom)}%;width:${w(solidFrom,endY)}%;background:${solid}"></i>`;
+  h+=`<i class="seg-bar solid ${defY&&defY<endY?"joined":""} ${d.approx?"fade":""}" style="left:${L(solidFrom)}%;width:${w(solidFrom,endY)}%;background:${d.revived?seed:solid}"></i>`;
   if (d.lane==="form") h+=`<i class="seg-bar" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%;background:var(--form);border-radius:0 4px 4px 0"></i>`;
   if (d.special==="revived") h+=`<i class="seg-bar" style="left:${L(d.revived)}%;width:${w(d.revived,NOW)}%;background:${solid}"></i>`;
   if (d.lane==="dropped" && (state.still||mini)) h+=`<i class="still" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%"></i>`;
@@ -458,10 +559,19 @@ function render(){
       const era = d.end>=1827?"By Darby, from 1827":d.end>=1700?"Gradually":"At the Reformation";
       if (era!==lastEra){ lastEra=era; h+=`<div class="grid-row sub"><div class="lab">${era}</div><div class="track"></div></div>`; }
     }
-    h+=`<div class="grid-row row ${state.sel===d.id?"sel":""}" role="button" tabindex="0" data-id="${d.id}" aria-label="${esc(d.name)}. ${esc(D.lanes[d.lane].short)}. ${esc(d.startLabel)}"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i><span class="nm">${hl(d.name)}</span></div><div class="track">${bars(d)}</div></div>`;
+    const off = (state.hl && !state.hl.has(d.id)) || (state.year!=null && !held(d,state.year));
+    h+=`<div class="grid-row row ${state.sel===d.id?"sel":""} ${off?"off":""}" role="button" tabindex="0" data-id="${d.id}" aria-label="${esc(d.name)}. ${esc(D.lanes[d.lane].short)}. ${esc(d.startLabel)}"><div class="lab"><i class="sw" style="background:${COL[d.lane]}"></i><span class="nm">${hl(d.name)}</span></div><div class="track">${bars(d)}</div></div>`;
   });
-  h+=`<div class="overlay" style="display:${state.markers?"block":"none"}">${D.markers.map(m=>{const p=pct(m.year); return p>0&&p<100?`<span class="marker" style="left:${p}%"></span>`:""}).join("")}</div>`;
+  h+=`<div class="overlay">${state.markers?D.markers.map(m=>{const p=pct(m.year); return p>0&&p<100?`<span class="marker" style="left:${p}%"></span>`:""}).join(""):""}${state.year!=null&&pct(state.year)>=0&&pct(state.year)<=100?`<span class="probe-line" style="left:${pct(state.year)}%"><span>${state.year}</span></span>`:""}</div>`;
   chart.innerHTML=h;
+  renderSummary(); renderProbe(); renderCompare(list);
+  $("#scroller").hidden = state.view!=="timeline"; $("#probe").hidden = state.view!=="timeline";
+  $("#cmpView").hidden = state.view!=="compare";
+  document.querySelector(".legend").style.display = state.view==="timeline"?"":"none";
+  $("#range").style.display = state.view==="timeline"?"":"none";
+  document.querySelector(".toggles").style.visibility = state.view==="timeline"?"":"hidden";
+  $("#hintTxt").textContent = state.view==="timeline"?"Select a bar for sources.":"Select a row for sources. Hover or tap a mark for the detail.";
+  document.querySelectorAll("#view button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===state.view));
   document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===state.range));
   $("#sort").value=state.sort; if($("#q").value!==state.q) $("#q").value=state.q;
   $("#tStill").setAttribute("aria-pressed",state.still);
@@ -469,6 +579,69 @@ function render(){
   $("#tYears").setAttribute("aria-pressed",state.years);
   writeHash();
 }
+
+function renderSummary(){
+  const ds=D.doctrines, by=l=>ds.filter(d=>d.lane===l);
+  const drop=by("dropped"), add=by("added");
+  const ref=drop.filter(d=>d.end<1700).length, dar=drop.filter(d=>d.end>=1827).length;
+  const in1500=add.filter(d=>!held(d,1500)).length, post=add.filter(d=>key(d)>=1827).length;
+  $("#summary").innerHTML=`Of <b>${ds.length}</b> doctrines, <b>${by("kept").length+by("form").length}</b> go back to the first centuries and are still held, at least in form. <b>${drop.length}</b> were dropped: <b>${ref}</b> at the Reformation, <b>${dar}</b> by Darby. <b>${add.length}</b> were added: in 1500 the Church in England taught none of them, and <b>${post}</b> begin after 1827.`;
+}
+function renderProbe(){
+  const on=state.year!=null; const y=on?state.year:2026;
+  $("#yv").textContent = on?(y<100?"AD "+y:y):"Any year"; if(+$("#yr").value!==y) $("#yr").value=y;
+  $("#yrClear").hidden=!on;
+  if(!on){ $("#pc").textContent="Drag to choose a year"; return; }
+  const ds=D.doctrines, h=ds.filter(d=>held(d,y));
+  const given=ds.filter(d=>d.lane==="dropped"&&y>=d.end).length, notyet=ds.filter(d=>!held(d,y)&&!(d.lane==="dropped"&&y>=d.end)).length;
+  $("#pc").innerHTML=`Held <b>${h.length}</b> of ${ds.length} · not yet taught <b>${notyet}</b> · given up <b>${given}</b>`;
+}
+const MKL={Y:"Holds it",P:"In part",N:"Does not hold it"};
+function renderCompare(list){
+  if(state.view!=="compare"){ $("#cmpView").innerHTML=""; return; }
+  const T=D.traditions, S=D.traditionsShort, narrow=innerWidth<760;
+  let h=`<div class="cmp-legend"><span><i class="mk Y"></i>Holds it</span><span><i class="mk P"></i>In part (see note)</span><span><i class="mk N"></i>Does not hold it</span></div><div class="cmp-wrap"><table class="cmp"><thead><tr><th>Doctrine</th>${T.map((t,i)=>`<th class="${i===4?"eb":""}" title="${esc(t)}">${esc(narrow?S[i]:t)}</th>`).join("")}</tr></thead><tbody>`;
+  let last=null;
+  list.forEach(d=>{
+    if(state.sort==="lane" && d.lane!==last){ last=d.lane; h+=`<tr class="grp"><td colspan="6"><i class="sw" style="display:inline-block;margin-right:8px;background:${COL[d.lane]}"></i>${esc(D.lanes[d.lane].label)}</td></tr>`; }
+    const c=D.compare[d.id]||[], notes=c[5]||{};
+    h+=`<tr class="r ${state.sel===d.id?"sel":""}" data-id="${d.id}" tabindex="0"><td>${hl(d.name)}</td>${[0,1,2,3,4].map(i=>`<td class="${i===4?"eb":""}"><i class="mk ${c[i]}" title="${esc(T[i]+": "+MKL[c[i]]+(notes[i]?". "+notes[i]:""))}" aria-label="${esc(T[i]+": "+MKL[c[i]])}"></i></td>`).join("")}</tr>`;
+  });
+  $("#cmpView").innerHTML=h+`</tbody></table></div>`;
+}
+function tradHTML(d){
+  const c=D.compare[d.id]; if(!c) return ""; const n=c[5]||{};
+  let h=`<h3 class="sec">Where the traditions stand</h3><div class="trad">${D.traditions.map((t,i)=>`<div class="${i===4?"eb":""}"><i class="mk ${c[i]}"></i><br>${esc(D.traditionsShort[i])}</div>`).join("")}</div>`;
+  const ks=Object.keys(n); if(ks.length) h+=`<ul class="trad-notes">${ks.map(k=>`<li><b>${esc(D.traditions[k])}:</b> ${esc(n[k])}</li>`).join("")}</ul>`;
+  return h;
+}
+// tour
+function renderTour(){
+  const el=$("#tour");
+  if(state.tour<0){ el.classList.remove("on"); el.innerHTML=""; return; }
+  const t=D.tour[state.tour], n=D.tour.length;
+  el.classList.add("on");
+  el.innerHTML=`<div class="tour-top"><span class="tour-step">Step ${state.tour+1} of ${n}</span><span style="flex:1"></span><button class="icon-btn" id="tClose" aria-label="End walkthrough">End</button></div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><div class="tour-nav"><div class="dots">${D.tour.map((_,i)=>`<i class="${i===state.tour?"on":""}"></i>`).join("")}</div><button class="icon-btn" id="tPrev" ${state.tour===0?"disabled":""}>Back</button><button class="btn-primary" id="tNext">${state.tour===n-1?"Finish":"Next"}</button></div>`;
+}
+function goTour(i){
+  if(i<0||i>=D.tour.length){ state.tour=-1; state.hl=null; state.year=null; state.range="all"; renderTour(); render(); return; }
+  const t=D.tour[i]; state.tour=i; state.view="timeline"; state.sort="lane"; state.q=""; state.lanes=new Set(LANE_ORDER);
+  state.range=t.range||"all"; state.year=t.year||null; state.hl=hlSet(t.hl);
+  closeDoc(); renderTour(); render();
+  $(".chart-card").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#tour").addEventListener("click",e=>{
+  if(e.target.closest("#tNext")) goTour(state.tour+1);
+  else if(e.target.closest("#tPrev")) goTour(state.tour-1);
+  else if(e.target.closest("#tClose")) goTour(-1);
+});
+$("#tourBtn").onclick=()=>goTour(0);
+$("#intro").innerHTML=D.intro.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#yr").addEventListener("input",e=>{ state.year=+e.target.value; if(state.range!=="all"&&pct(state.year)<0) state.range="all"; render(); });
+$("#yrClear").onclick=()=>{ state.year=null; render(); };
+$("#view").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; state.view=b.dataset.v; render(); });
+$("#cmpView").addEventListener("click",e=>{ const r=e.target.closest("tr.r"); if(r) openDoc(r.dataset.id); });
+$("#cmpView").addEventListener("keydown",e=>{ const r=e.target.closest("tr.r"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); openDoc(r.dataset.id); } });
 
 // drawer
 function witnessHTML(w,cls){
@@ -484,7 +657,7 @@ function openDoc(id,focus){
   if(d.defLabel) facts+=`<dt>Defined</dt><dd>${esc(d.defLabel)}</dd>`;
   if(d.lane==="dropped") facts+=`<dt>Dropped</dt><dd>${esc(d.endLabel)}</dd>`;
   if(d.lane==="form") facts+=`<dt>Meaning dropped</dt><dd>${esc(d.endLabel)}</dd>`;
-  if(d.special==="revived") facts+=`<dt>Set aside</dt><dd>${esc(d.endLabel)}</dd><dt>Revived</dt><dd>1820s, Darby</dd>`;
+  if(d.revived) facts+=`<dt>Set aside</dt><dd>${esc(d.endLabel)}</dd><dt>Revived</dt><dd>1820s, Brethren</dd>`;
   let b=`<p class="d-sum">${esc(d.summary)}</p><dl class="facts">${facts}</dl><div class="mini">${bars(d,true)}</div><div class="mini-ax"><span>AD 1</span><span>500</span><span>1000</span><span>1500</span><span>2026</span></div>`;
   state.range=saved;
   if (d.witnesses && d.witnesses.length) b+=`<h3 class="sec">${d.lane==="added"?"Witnesses":"Early witnesses"}</h3>`+d.witnesses.map(w=>witnessHTML(w)).join("");
@@ -492,12 +665,12 @@ function openDoc(id,focus){
   if (dz.length) b+=`<h3 class="sec">Darby in his own words</h3>`+dz.map(k=>witnessHTML(Object.assign({who:"J. N. Darby"},d[k]),"darby")).join("");
   if (d.dropBy) b+=`<h3 class="sec">Who dropped it</h3><p class="note">${esc(d.dropBy)}</p>`;
   if (d.noBefore) b+=`<p class="note">${esc(d.noBefore)}</p>`;
-  b+=`<h3 class="sec">Brethren position</h3><p class="note">${esc(d.brethren)}</p>`;
+  b+=`<h3 class="sec">Brethren position</h3><p class="note">${esc(d.brethren)}</p>`+tradHTML(d);
   $("#dBody").innerHTML=b; $("#dBody").scrollTop=0;
   $("#dPos").textContent = i>=0 ? `${i+1} of ${list.length}` : "";
   $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
   if (matchMedia("(max-width:760px)").matches) $("#scrim").classList.add("on");
-  document.querySelectorAll(".row").forEach(r=>r.classList.toggle("sel",r.dataset.id===id));
+  document.querySelectorAll(".row,tr.r").forEach(r=>r.classList.toggle("sel",r.dataset.id===id));
   const row=document.querySelector(`.row[data-id="${id}"]`);
   if(row){ row.scrollIntoView({block:"nearest",behavior:"smooth"}); if(focus) row.focus({preventScroll:true}); }
   writeHash();
@@ -562,7 +735,7 @@ const about=$("#about"); $("#aboutBtn").onclick=()=>about.showModal(); $("#about
 about.addEventListener("click",e=>{ if(e.target===about) about.close(); });
 document.addEventListener("keydown",e=>{
   const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  if(e.key==="Escape"){ if(typing){ document.activeElement.blur(); return; } if(state.sel) closeDoc(); return; }
+  if(e.key==="Escape"){ if(typing){ document.activeElement.blur(); return; } if(state.sel) closeDoc(); else if(state.tour>=0) goTour(-1); return; }
   if(typing || e.metaKey || e.ctrlKey || e.altKey || about.open) return;
   if(e.key==="/"){ e.preventDefault(); $("#q").focus(); }
   else if(e.key==="t"||e.key==="T") toggleTheme();

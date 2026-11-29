@@ -8,9 +8,9 @@ window.TIMELINE = {
   title: "Received, dropped, added",
   subtitle: "Doctrines in the Exclusive Brethren line, from the apostles to Kelly-Lowe-Glanton",
   lanes: {
-    kept:    { label: "Received and kept", short: "Kept", desc: "Ancient doctrines the Brethren still hold, received through the Church." },
-    form:    { label: "Kept in form only", short: "Form only", desc: "The practice survives but its historic meaning was dropped." },
-    dropped: { label: "Received, dropped", short: "Dropped", desc: "Held from the early centuries; abandoned in this line. Sorted by when each was dropped. The dashed line shows the doctrine still held by the Catholic Church." },
+    kept:    { label: "Kept", short: "Kept", desc: "Ancient doctrines the Brethren still hold, received through the Church." },
+    form:    { label: "Form kept, meaning dropped", short: "Form only", desc: "The practice survives but its historic meaning was dropped." },
+    dropped: { label: "Dropped", short: "Dropped", desc: "Held from the early centuries; abandoned in this line. Sorted by when each was dropped. The dashed line shows the doctrine still held by the Catholic Church." },
     added:   { label: "Added", short: "Added", desc: "No witness before the date shown." }
   },
   markers: [
@@ -74,17 +74,6 @@ window.TIMELINE = {
         { date: "c. 155", who: "Justin Martyr", work: "First Apology 67", quote: "on the day called Sunday, all who live in cities or in the country gather together to one place", url: NA + "0126.htm" }
       ],
       brethren: "Kept. The Breaking of Bread every Lord's day is the centre of Brethren worship. The same Didache passage calls it a sacrifice." },
-
-    { id: "premil", name: "A thousand-year reign", lane: "kept", start: 155, end: 426,
-      startLabel: "c. 155, Justin", endLabel: "c. 426, Augustine",
-      revived: 1827,
-      summary: "An early opinion, held by Justin and Irenaeus, set aside by Augustine and revived in the nineteenth century. Shown for fairness: the Brethren can cite early witnesses here.",
-      witnesses: [
-        { date: "c. 155", who: "Justin Martyr", work: "Dialogue with Trypho 80", quote: "I and others, who are right-minded Christians on all points, are assured that there will be a resurrection of the dead, and a thousand years in Jerusalem", url: NA + "01286.htm" },
-        { date: "c. 155", who: "Justin Martyr", work: "Dialogue with Trypho 80", quote: "many who belong to the pure and pious faith, and are true Christians, think otherwise.", url: NA + "01286.htm" },
-        { date: "c. 426", who: "Augustine", work: "City of God 20.7", quote: "the Church even now is the kingdom of Christ", url: NA + "120120.htm" }
-      ],
-      brethren: "Held, revived by the Brethren after a gap of some fourteen centuries. Early premillennialism had no secret rapture and no separate destiny for the Church.", special: "revived" },
 
     // ---------- FORM ONLY ----------
     { id: "household-baptism", name: "Infant (household) baptism", lane: "form", start: 180, end: 1827,
@@ -226,16 +215,6 @@ window.TIMELINE = {
       dropBy: "Luther's 1534 Bible moved them to an appendix. Westminster (1646) excluded them. The British and Foreign Bible Society stopped printing them in 1826.",
       brethren: "Not held as Scripture." },
 
-    { id: "feasts", name: "The Christian year (Easter, Christmas)", lane: "dropped", start: 155, def: 325, end: 1827,
-      startLabel: "c. 155, Easter dispute", defLabel: "325 Nicaea, date of Easter", endLabel: "1820s, Brethren",
-      summary: "The Church keeps Easter, and later Christmas, as feasts.",
-      witnesses: [
-        { date: "c. 155", who: "Polycarp and Anicetus", work: "Eusebius, Church History 5.24", text: "Both already keep Easter and differ only over the date.", url: NA + "250105.htm" },
-        { date: "336", who: "Chronograph of 354", work: "", text: "Records Christmas kept at Rome on 25 December." }
-      ],
-      dropBy: "The Brethren, 1820s. The Lutheran and Anglican churches kept the Christian year.",
-      brethren: "Feasts are not kept." },
-
     // ---------- ADDED ----------
     { id: "sola-scriptura", name: "Sola scriptura", lane: "added", start: 1519, def: 1646,
       startLabel: "1519 Leipzig", defLabel: "1577 Formula of Concord; 1646 Westminster",
@@ -319,6 +298,73 @@ window.TIMELINE = {
         { date: "1848", who: "Bethesda Circular", work: "26 August 1848", text: "Darby requires assemblies to refuse those received at Bethesda, Bristol.", url: "https://en.wikipedia.org/wiki/Exclusive_Brethren" }
       ],
       darby: { date: "1840s", work: "Separation from Evil, God's Principle of Unity", quote: "Separation from Evil, God's Principle of Unity", url: STEM + "ECCLESIA/01019E.html" },
-      brethren: "Held. The defining principle of the Exclusive Brethren." }
+      brethren: "Held. The defining principle of the Exclusive Brethren." },
+
+    { id: "premil", name: "A thousand-year reign (revived)", lane: "added", start: 155, end: 426,
+      startLabel: "c. 155, Justin", endLabel: "c. 426, Augustine",
+      revived: 1827,
+      summary: "An early opinion, held by Justin and Irenaeus, never defined, and set aside after Augustine. The Brethren revived it from the 1820s, joined to the secret rapture. The faint early segment shows the early witnesses; the solid bar shows the doctrine as this line holds it.",
+      witnesses: [
+        { date: "c. 155", who: "Justin Martyr", work: "Dialogue with Trypho 80", quote: "I and others, who are right-minded Christians on all points, are assured that there will be a resurrection of the dead, and a thousand years in Jerusalem", url: NA + "01286.htm" },
+        { date: "c. 155", who: "Justin Martyr", work: "Dialogue with Trypho 80", quote: "many who belong to the pure and pious faith, and are true Christians, think otherwise.", url: NA + "01286.htm" },
+        { date: "c. 426", who: "Augustine", work: "City of God 20.7", quote: "the Church even now is the kingdom of Christ", url: NA + "120120.htm" }
+      ],
+      brethren: "Held, revived by the Brethren after a gap of some fourteen centuries. Early premillennialism had no secret rapture and no separate destiny for the Church.", special: "revived" }
+  ],
+
+  // Where the traditions stand. Y = holds it, P = in part, N = does not.
+  // Order: Catholic, Lutheran, Anglican, Reformed, Exclusive Brethren.
+  traditions: ["Catholic", "Lutheran", "Anglican", "Reformed", "Exclusive Brethren"],
+  traditionsShort: ["Cath.", "Luth.", "Angl.", "Ref.", "Excl."],
+  compare: {
+    "lords-day":        ["Y","P","P","P","Y", {1:"Weekly communion intended; practice varied.",2:"Sunday Communion appointed; often monthly or less in practice.",3:"Calvin wanted weekly; Geneva kept it quarterly."}],
+    "trinity":          ["Y","Y","Y","Y","Y"],
+    "deity":            ["Y","Y","Y","Y","Y"],
+    "natures":          ["Y","Y","Y","Y","Y"],
+    "canon-nt":         ["Y","Y","Y","Y","Y", {1:"Luther questioned Hebrews, James, Jude and Revelation but kept them in his Bible."}],
+    "household-baptism":["Y","Y","Y","Y","P", {4:"Households baptised, but baptism is denied to give new life."}],
+    "creeds":           ["Y","Y","Y","Y","P", {4:"Content held; creeds not said and carry no authority."}],
+    "sacrifice":        ["Y","N","N","N","N", {2:"Article 31 rejects the sacrifices of Masses."}],
+    "real-presence":    ["Y","Y","P","P","N", {1:"Christ's body and blood truly present (Augsburg Confession, art. 10).",2:"Article 28: given and received 'after an heavenly and spiritual manner'.",3:"Calvin: a real but spiritual feeding on Christ."}],
+    "regeneration":     ["Y","Y","Y","P","N", {2:"Book of Common Prayer: 'this child is regenerate'.",3:"Grace conferred to the elect, not tied to the moment of baptism (Westminster 28.6)."}],
+    "confession":       ["Y","Y","P","N","N", {1:"Private absolution retained (Augsburg Confession, art. 11).",2:"Absolution in the Visitation of the Sick; private confession optional."}],
+    "dead":             ["Y","N","N","N","N"],
+    "saints":           ["Y","P","N","N","N", {1:"Saints pray for the Church in general, but are not to be invoked (Apology, art. 21).",2:"Article 22 rejects invocation of saints."}],
+    "ever-virgin":      ["Y","P","P","P","N", {1:"Luther held it; later Lutherans let it go.",2:"Held by many Anglican divines; never required.",3:"Zwingli and Calvin did not deny it; later Reformed let it go."}],
+    "deutero":          ["Y","P","P","N","N", {1:"Printed in an appendix as useful to read, not as Scripture.",2:"Article 6: read 'for example of life', not to establish doctrine."}],
+    "succession":       ["Y","P","Y","N","N", {1:"Kept in Sweden and Finland; not elsewhere."}],
+    "ministry":         ["Y","Y","Y","Y","N"],
+    "visible-church":   ["Y","Y","Y","Y","N", {1:"One holy Church to continue forever (Augsburg Confession, art. 7).",3:"Westminster 25.2: the visible catholic Church."}],
+    "sola-scriptura":   ["N","Y","Y","Y","Y"],
+    "sola-fide":        ["N","Y","Y","Y","Y", {2:"Article 11."}],
+    "security":         ["N","N","P","Y","Y", {1:"The Formula of Concord teaches that the regenerate can fall away.",2:"Article 17 teaches predestination; Anglicans divided on assurance."}],
+    "church-ages":      ["N","N","N","P","Y", {3:"Some Puritan commentators (Brightman, Mede); in no confession."}],
+    "no-clergy":        ["N","N","N","N","Y"],
+    "ruin":             ["N","N","N","N","Y"],
+    "rapture":          ["N","N","N","N","Y"],
+    "dispensations":    ["N","N","N","N","Y"],
+    "bethesda":         ["N","N","N","N","Y"],
+    "premil":           ["N","N","N","P","Y", {1:"Augsburg Confession, art. 17, condemns it.",2:"The 1553 Articles condemned millenarians.",3:"Held by some Puritans; in no confession."}]
+  },
+
+  intro: [
+    "Every doctrine here has a date. Some go back to men who knew the apostles. Some begin in 1519. Some begin in Dublin in 1827.",
+    "The Brethren hold the Trinity, the deity of Christ and the New Testament. They received all three through the Church that defined them at Nicaea, Constantinople and Carthage. In the same centuries the same Church taught bishops, baptismal regeneration and the Real Presence. The Brethren hold none of those.",
+    "If the Church was in ruins, when did the ruin begin? And why trust its councils for your Bible but not for your baptism?"
+  ],
+
+  tour: [
+    { title: "The first centuries", year: 200, range: "all",
+      text: "By AD 200 the Church confesses Christ as God, baptises infants for new birth, calls the Eucharist His flesh, offers it as a sacrifice and is governed by bishops in succession from the apostles." },
+    { title: "The councils", range: "all", hl: "lane:kept",
+      text: "Nicaea, Constantinople, Carthage and Chalcedon define the Trinity, the two natures of Christ and the canon of the New Testament. The Brethren hold every one of these definitions." },
+    { title: "The Reformation", range: "1500", hl: "dropped<1700,added<1600",
+      text: "Between 1519 and 1536 the Reformers drop the sacrifice of the Mass, prayer for the dead and the invocation of saints, and add Scripture alone, faith alone and assurance. Luther still keeps the Real Presence, baptismal regeneration and absolution." },
+    { title: "Dublin, 1827", range: "1800", hl: "dropped>=1827",
+      text: "Darby, a priest of the Church of Ireland, gives up what the Reformers kept: bishops, an ordained ministry and a visible Church." },
+    { title: "Twenty-one years", range: "1800", hl: "added>=1800",
+      text: "Between 1827 and 1848 the Brethren add the ruin of the Church, the secret rapture, dispensations, a revived millennium and separation from evil as the ground of unity. The faint segment on the millennium row is the only early witness among them." },
+    { title: "The question", range: "all", hl: "lane:kept,lane:form",
+      text: "The Bible the Brethren read and the Trinity they confess both came through the councils of the fourth and fifth centuries. If those councils could be trusted with the canon and the creed, why not with baptism, the Eucharist and the bishops who sat in them?" }
   ]
 };
