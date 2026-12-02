@@ -1,6 +1,6 @@
 // Doctrine data for the timeline. Years are AD. Edit freely; index.html renders whatever is here.
 // start = first clear witness; def = formal definition; end = year dropped in this line;
-// firstDrop = year first abandoned anywhere (shown as a diamond); revived = year taken up again.
+// ante = antecedent (hatched); firstDrop = first rejection since 1517 (diamond); dissent = earlier dissent; revived = year taken up again.
 // Lanes: kept, form, dropped, added, late (Catholic late definitions, off by default).
 window.TIMELINE = {
   "title": "Received, dropped, added",
@@ -19,17 +19,17 @@ window.TIMELINE = {
     "dropped": {
       "label": "Dropped",
       "short": "Dropped",
-      "desc": "Held from the early centuries; dropped in this line, which runs through the Church of England. A diamond marks where the doctrine was first abandoned elsewhere. The dashed line shows it still held by the Catholic Church."
+      "desc": "Held from the early centuries; dropped in this line, which runs through the Church of England. A diamond marks the first rejection since 1517, often Zwingli; earlier dissent is noted in each panel. The dashed line shows it still held by the Catholic Church."
     },
     "added": {
       "label": "Added",
       "short": "Added",
-      "desc": "No witness before the date shown. Andrew Miller, The Brethren (1879): \"From the end of the first, down to the beginning of the nineteenth century, no theological writer seems to have brought these precious truths before the church.\""
+      "desc": "No explicit witness before the solid or light bar. A hatched segment marks an antecedent. Andrew Miller, The Brethren (1879): \"From the end of the first, down to the beginning of the nineteenth century, no theological writer seems to have brought these precious truths before the church.\""
     },
     "late": {
       "label": "Defined late (Catholic)",
       "short": "Defined late",
-      "desc": "Not this line. Catholic doctrines with early seeds but late formal definitions, shown with the same rule: light from first witness to definition, solid after."
+      "desc": "Not this line. Catholic doctrines shown by the same rule as every other row: hatched for an antecedent, light from the first explicit witness, solid from the definition."
     }
   },
   "markers": [
@@ -63,13 +63,13 @@ window.TIMELINE = {
       "from": 33,
       "to": 1534,
       "label": "Catholic Church",
-      "detail": "One Church in England until the breach with Rome."
+      "detail": "The Church in England from the British Christians of the 3rd century and Augustine of Canterbury (597), in communion with Rome until 1534."
     },
     {
       "from": 1534,
       "to": 1827,
       "label": "Church of England and Ireland",
-      "detail": "Darby ordained deacon 1825, priest 1826, Church of Ireland."
+      "detail": "Breach with Rome 1534; restored to Rome under Mary I, 1553 to 1558; Elizabethan settlement 1559 and the Thirty-Nine Articles 1563 (1571). Darby ordained deacon 1825, priest 1826, Church of Ireland."
     },
     {
       "from": 1827,
@@ -172,6 +172,33 @@ window.TIMELINE = {
         }
       ],
       "brethren": "Held without reserve."
+    },
+    {
+      "id": "two-wills",
+      "name": "Two wills in Christ",
+      "lane": "kept",
+      "start": 449,
+      "def": 681,
+      "startLabel": "449, Leo's Tome",
+      "defLabel": "681 Constantinople III",
+      "summary": "Christ has a divine and a human will, the human freely subject to the divine.",
+      "witnesses": [
+        {
+          "date": "449",
+          "who": "Pope Leo I",
+          "work": "Tome (Letter 28)",
+          "quote": "each form does what is proper to it with the co-operation of the other",
+          "url": "https://www.newadvent.org/fathers/3604028.htm"
+        },
+        {
+          "date": "681",
+          "who": "Third Council of Constantinople",
+          "work": "",
+          "quote": "we confess two natures and two natural wills, and two natural operations in our one Lord Jesus Christ",
+          "url": "https://www.newadvent.org/fathers/3813.htm"
+        }
+      ],
+      "brethren": "Held."
     },
     {
       "id": "virgin-birth",
@@ -293,7 +320,7 @@ window.TIMELINE = {
       "start": 180,
       "end": 1827,
       "startLabel": "c. 180, Irenaeus",
-      "endLabel": "1820s, meaning changed",
+      "endLabel": "1827 to 1834, meaning changed",
       "summary": "Exclusive Brethren baptise their households, infants included, but deny that baptism gives new life.",
       "witnesses": [
         {
@@ -334,7 +361,7 @@ window.TIMELINE = {
       "end": 1827,
       "startLabel": "c. 200, Old Roman Creed",
       "defLabel": "325 and 381",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "The Church says the creeds in worship and holds them as the rule of faith. The Brethren believe what the creeds say, but never say them and give them no authority.",
       "witnesses": [
         {
@@ -358,7 +385,7 @@ window.TIMELINE = {
     },
     {
       "id": "real-presence",
-      "name": "Real Presence",
+      "name": "Christ's body and blood present in the elements",
       "lane": "dropped",
       "start": 107,
       "def": 1215,
@@ -366,7 +393,7 @@ window.TIMELINE = {
       "startLabel": "c. 107, Ignatius",
       "defLabel": "1215 Lateran IV",
       "endLabel": "1552, second Prayer Book",
-      "summary": "The bread and wine become the body and blood of Christ. Luther kept it; Zwingli dropped it in 1525. The Brethren hold a memorial view.",
+      "summary": "The bread and wine are, or truly convey, the body and blood of Christ. Darby holds that Christ is present at the Supper by the Spirit, but not in the elements.",
       "witnesses": [
         {
           "date": "c. 107",
@@ -383,16 +410,23 @@ window.TIMELINE = {
           "url": "https://www.newadvent.org/fathers/0126.htm"
         }
       ],
-      "dropBy": "First abandoned by Zwingli, 1525. Luther kept it (Marburg, 1529). The Church of England moved to a spiritual presence in Cranmer's 1552 Prayer Book and Article 28 (1563). The Brethren hold a memorial view.",
+      "dropBy": "First rejected since 1517 by Zwingli, 1525. Luther kept it (Marburg, 1529). The Church of England moved to a spiritual presence in Cranmer's 1552 Prayer Book and Article 28 (1563). The Brethren hold a memorial view, with Christ present by the Spirit but not in the elements.",
       "darby": {
         "date": "undated",
         "work": "In reply to some questions on the Lord's Supper",
         "quote": "This institution presents to us the death of Christ, a dead Christ, His body broken and His blood shed; but there exists no dead Christ.",
         "url": "https://www.stempublishing.com/authors/darby/ECCLESIA/20020E.html"
       },
-      "brethren": "A memorial of the death of Christ.",
+      "brethren": "A memorial of Christ's death, with the Lord present among those gathered by the Spirit; no presence in the bread and wine.",
       "firstDrop": 1525,
-      "firstDropLabel": "1525, Zwingli"
+      "firstDropLabel": "1525, Zwingli",
+      "dissent": "Berengar of Tours denied a change in the elements (c. 1050) and recanted; Wycliffe rejected transubstantiation (c. 1380).",
+      "darby2": {
+        "date": "undated",
+        "work": "In reply to some questions on the Lord's Supper",
+        "quote": "the Lord is really present with us in it, by the Spirit, according to the intention of the institution; and this is very precious.",
+        "url": "https://www.stempublishing.com/authors/darby/ECCLESIA/20020E.html"
+      }
     },
     {
       "id": "sacrifice",
@@ -424,7 +458,8 @@ window.TIMELINE = {
       "dropBy": "First rejected by Luther, The Babylonian Captivity of the Church (1520). The English Mass was replaced by the 1549 Prayer Book; Article 31 (1563) rejects 'the sacrifices of Masses'.",
       "brethren": "Rejected.",
       "firstDrop": 1520,
-      "firstDropLabel": "1520, Luther"
+      "firstDropLabel": "1520, Luther",
+      "dissent": "Peter of Bruys (c. 1120) and later Wycliffe attacked the Mass."
     },
     {
       "id": "regeneration",
@@ -433,7 +468,7 @@ window.TIMELINE = {
       "start": 155,
       "end": 1827,
       "startLabel": "c. 155, Justin",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "Baptism is the washing of new birth. Zwingli abandoned it first; Luther and the Church of England kept it; the Brethren dropped it.",
       "witnesses": [
         {
@@ -457,7 +492,7 @@ window.TIMELINE = {
           "quote": "Seeing now, dearly beloved brethren, that this child is regenerate"
         }
       ],
-      "dropBy": "First abandoned by Zwingli and the Anabaptists in the 1520s. Luther kept it. So did the Church of England: the Prayer Book says 'this child is regenerate'. Darby dropped it.",
+      "dropBy": "First rejected since 1517 by Zwingli and the Anabaptists in the 1520s. Luther kept it. So did the Church of England: the Prayer Book says 'this child is regenerate'. Darby dropped it.",
       "darby": {
         "date": "undated letter",
         "work": "Baptism: not the communication of life",
@@ -466,7 +501,8 @@ window.TIMELINE = {
       },
       "brethren": "Rejected.",
       "firstDrop": 1525,
-      "firstDropLabel": "1520s, Zwingli and the Anabaptists"
+      "firstDropLabel": "1520s, Zwingli and the Anabaptists",
+      "dissent": "Peter of Bruys (c. 1120) rejected infant baptism."
     },
     {
       "id": "succession",
@@ -475,7 +511,7 @@ window.TIMELINE = {
       "start": 96,
       "end": 1827,
       "startLabel": "c. 96, Clement of Rome",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "The apostles appointed bishops and provided for their succession. The Church of England kept bishops; Darby gave them up.",
       "witnesses": [
         {
@@ -500,7 +536,7 @@ window.TIMELINE = {
           "url": "https://www.newadvent.org/fathers/0103303.htm"
         }
       ],
-      "dropBy": "First abandoned by the Reformed churches in the 1520s. The Church of England kept bishops in succession. Darby, a priest of the Church of Ireland, left that ministry from 1827.",
+      "dropBy": "First rejected since 1517 by the Reformed churches in the 1520s. The Church of England kept bishops in succession. Darby, a priest of the Church of Ireland, left that ministry from 1827.",
       "darby": {
         "date": "undated",
         "work": "Episcopacy: what ground is there in Scripture or History...",
@@ -518,7 +554,7 @@ window.TIMELINE = {
       "start": 96,
       "end": 1827,
       "startLabel": "c. 96, Clement of Rome",
-      "endLabel": "1827 to 1828, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "An ordered ministry of bishops, presbyters and deacons. Every Reformer kept an ordained ministry; the Brethren dropped it.",
       "witnesses": [
         {
@@ -549,15 +585,15 @@ window.TIMELINE = {
     },
     {
       "id": "visible-church",
-      "name": "One visible Church",
+      "name": "The visible Church continuing in history",
       "lane": "dropped",
       "start": 107,
       "def": 381,
       "end": 1828,
       "startLabel": "c. 107, Ignatius",
       "defLabel": "381 Creed",
-      "endLabel": "1828, Darby",
-      "summary": "The Church is one visible body. The Reformers held it too; Darby replaced it with the ruin of the Church.",
+      "endLabel": "1827 to 1834, Darby",
+      "summary": "The Church is one visible body, continuing in history. Darby holds that the Church's spiritual unity remains, but that its outward, visible form has failed and will not be restored.",
       "witnesses": [
         {
           "date": "c. 107",
@@ -587,7 +623,7 @@ window.TIMELINE = {
         "quote": "Where two or three are gathered together in His name, His name is recorded there for blessing",
         "url": "https://www.stempublishing.com/authors/darby/ECCLESIA/01002E.html"
       },
-      "brethren": "The visible Church is in ruins; unity is found in gathering to the Lord's name apart from it."
+      "brethren": "The spiritual unity of believers remains; the visible Church as a continuing body is in ruins."
     },
     {
       "id": "confession",
@@ -598,7 +634,7 @@ window.TIMELINE = {
       "end": 1827,
       "startLabel": "c. 100, Didache",
       "defLabel": "1215 Lateran IV",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "Sins confessed are forgiven through the Church's ministers. The Church of England kept a form of absolution until this line left it.",
       "witnesses": [
         {
@@ -628,7 +664,7 @@ window.TIMELINE = {
           "quote": "by his authority committed to me, I absolve thee from all thy sins"
         }
       ],
-      "dropBy": "First abandoned by Zwingli and the Reformed churches. The Lutherans kept private absolution, and the Church of England kept a form of absolution in the Visitation of the Sick. Darby dropped it.",
+      "dropBy": "First rejected since 1517 by Zwingli and the Reformed churches. The Lutherans kept private absolution, and the Church of England kept a form of absolution in the Visitation of the Sick. Darby dropped it.",
       "brethren": "Rejected.",
       "firstDrop": 1525,
       "firstDropLabel": "1520s, Zwingli"
@@ -661,35 +697,39 @@ window.TIMELINE = {
       "dropBy": "First rejected by Zwingli's Sixty-Seven Articles (1523). The Church of England removed prayers for the dead from the 1552 Prayer Book.",
       "brethren": "Rejected.",
       "firstDrop": 1523,
-      "firstDropLabel": "1523, Zwingli"
+      "firstDropLabel": "1523, Zwingli",
+      "dissent": "Peter of Bruys and the Waldensians (12th century) rejected prayers for the dead."
     },
     {
       "id": "saints",
-      "name": "Intercession of the saints",
+      "name": "Invocation of the saints",
       "lane": "dropped",
-      "start": 233,
+      "start": 260,
       "end": 1549,
-      "startLabel": "c. 233, Origen",
+      "startLabel": "c. 260, Roman graffiti asking Peter and Paul for prayer",
       "endLabel": "1549, first Prayer Book",
-      "summary": "The saints in heaven pray for the Church on earth.",
+      "summary": "Christians ask the saints in heaven to pray for them. That the saints pray for the Church (Origen) is the antecedent; asking them to is the doctrine.",
       "witnesses": [
         {
           "date": "c. 233",
           "who": "Origen",
           "work": "On Prayer 11",
-          "text": "Teaches that the saints who have died pray alongside those still on earth."
+          "text": "Teaches that the saints who have died pray alongside those still on earth (the antecedent)."
         },
         {
-          "date": "3rd century",
-          "who": "Roman catacomb inscriptions",
+          "date": "c. 260",
+          "who": "Graffiti under San Sebastiano, Rome",
           "work": "",
-          "text": "Graffiti ask the martyrs Peter and Paul to pray for the writers."
+          "text": "Pilgrims scratch requests such as 'Peter and Paul, pray for Victor'."
         }
       ],
-      "dropBy": "First rejected by Zwingli (1523). The 1549 Prayer Book dropped the invocation of saints; Article 22 (1563) calls it 'a fond thing, vainly invented'.",
+      "dropBy": "First rejected since 1517 by Zwingli (1523). The 1549 Prayer Book dropped the invocation of saints; Article 22 (1563) calls it 'a fond thing, vainly invented'.",
       "brethren": "Rejected.",
       "firstDrop": 1523,
-      "firstDropLabel": "1523, Zwingli"
+      "firstDropLabel": "1523, Zwingli",
+      "dissent": "Vigilantius (c. 406) opposed the cult of the martyrs; Jerome answered him.",
+      "ante": 233,
+      "anteLabel": "c. 233, Origen: the saints pray for us"
     },
     {
       "id": "ever-virgin",
@@ -716,11 +756,19 @@ window.TIMELINE = {
           "work": "Anathemas",
           "text": "Calls Mary 'ever-virgin'.",
           "url": "https://www.newadvent.org/fathers/3812.htm"
+        },
+        {
+          "date": "c. 383",
+          "who": "Jerome",
+          "work": "Against Helvidius",
+          "text": "Defends Mary's perpetual virginity against Helvidius.",
+          "url": "https://www.newadvent.org/fathers/3007.htm"
         }
       ],
       "dropBy": "No single date. Luther and Zwingli affirmed it; later Protestantism let it go. The bar ends at 1800 to mark a gradual loss.",
       "brethren": "Not held.",
-      "approx": true
+      "approx": true,
+      "dissent": "Helvidius denied it about 383; Jerome answered him in Against Helvidius."
     },
     {
       "id": "theotokos",
@@ -731,7 +779,7 @@ window.TIMELINE = {
       "end": 1827,
       "startLabel": "c. 382, Gregory Nazianzen",
       "defLabel": "431 Ephesus",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "summary": "Mary is Mother of God because the one she bore is God. Defined at Ephesus against Nestorius. Luther and the Church of England kept the title; Darby refused it.",
       "witnesses": [
         {
@@ -751,12 +799,13 @@ window.TIMELINE = {
       ],
       "darby": {
         "date": "undated",
-        "work": "Miscellaneous writings",
-        "quote": "I do not accept the title even of the Mother of God.",
+        "work": "On Acts 20:28 (Miscellaneous writings)",
+        "quote": "I do not accept the title even of the Mother of God... He who was God had a mother, and He who was God shed His blood; but I do not think Scripture speaks of God's shedding His blood.",
         "url": "https://www.stempublishing.com/authors/darby/MISCELLA/34004E.html"
       },
       "dropBy": "Kept by Luther and by the Church of England, which received Ephesus with the first four councils. Darby refused the title.",
-      "brethren": "The title is refused."
+      "brethren": "The title is refused. Darby affirms that the one Mary bore is God; he objects to the title, not to Christ's deity.",
+      "dissent": "Nestorius objected to the title in 428; Ephesus (431) answered him."
     },
     {
       "id": "confirmation",
@@ -765,7 +814,7 @@ window.TIMELINE = {
       "start": 200,
       "end": 1827,
       "startLabel": "c. 200, Tertullian",
-      "endLabel": "1827, Darby",
+      "endLabel": "1827 to 1834, Darby",
       "firstDrop": 1525,
       "firstDropLabel": "1520s, the Reformed",
       "summary": "After baptism the bishop lays on hands for the gift of the Holy Spirit. The Church of England kept the rite.",
@@ -811,12 +860,20 @@ window.TIMELINE = {
           "who": "Council of Florence",
           "work": "Cantate Domino",
           "text": "Repeats the same list."
+        },
+        {
+          "date": "367",
+          "who": "Athanasius",
+          "work": "Festal Letter 39",
+          "text": "Lists Wisdom, Sirach, Esther, Judith and Tobit as books to be read, not as canonical.",
+          "url": "https://www.newadvent.org/fathers/2806039.htm"
         }
       ],
       "dropBy": "Luther's 1534 Bible moved them to an appendix. Article 6 (1563) has them read 'for example of life' but not to establish doctrine. The Bible Society stopped printing them in 1826; the Brethren do not read them at all.",
       "brethren": "Not held as Scripture.",
       "firstDrop": 1534,
-      "firstDropLabel": "1534, Luther"
+      "firstDropLabel": "1534, Luther",
+      "dissent": "Athanasius (367) and Jerome (c. 400) set these books apart from the canon, though they were read in the churches."
     },
     {
       "id": "anointing",
@@ -867,17 +924,52 @@ window.TIMELINE = {
     },
     {
       "id": "images",
-      "name": "Images and relics",
+      "name": "Veneration of images",
       "lane": "dropped",
-      "start": 156,
+      "start": 375,
       "def": 787,
       "end": 1547,
-      "startLabel": "c. 156, Martyrdom of Polycarp",
+      "startLabel": "c. 375, Basil",
       "defLabel": "787 Nicaea II",
       "endLabel": "1547, Edward VI",
       "firstDrop": 1524,
       "firstDropLabel": "1524, Zurich",
-      "summary": "The relics of the saints and holy images are honoured, the honour passing to the one they represent.",
+      "summary": "Holy images are honoured, the honour passing to the one they represent.",
+      "witnesses": [
+        {
+          "date": "c. 375",
+          "who": "Basil the Great",
+          "work": "On the Holy Spirit 18",
+          "quote": "the honour paid to the image passes on to the prototype.",
+          "url": "https://www.newadvent.org/fathers/3203.htm"
+        },
+        {
+          "date": "787",
+          "who": "Second Council of Nicaea",
+          "work": "",
+          "text": "Defines the veneration of holy images.",
+          "url": "https://www.newadvent.org/fathers/3819.htm"
+        }
+      ],
+      "dropBy": "First rejected since 1517 in Zurich (1524). Edward VI's injunctions of 1547 ordered images removed in England.",
+      "brethren": "Rejected.",
+      "ante": 240,
+      "anteLabel": "c. 240, Dura-Europos church paintings",
+      "dissent": "The iconoclast Council of Hieria (754) condemned images; Nicaea II (787) reversed it."
+    },
+    {
+      "id": "relics",
+      "name": "Veneration of relics",
+      "lane": "dropped",
+      "start": 156,
+      "def": 787,
+      "end": 1538,
+      "startLabel": "c. 156, Martyrdom of Polycarp",
+      "defLabel": "787 Nicaea II",
+      "endLabel": "1538, Cromwell's injunctions",
+      "firstDrop": 1523,
+      "firstDropLabel": "1520s, the Reformers",
+      "summary": "The bodies and belongings of the saints are honoured.",
       "witnesses": [
         {
           "date": "c. 156",
@@ -885,16 +977,10 @@ window.TIMELINE = {
           "work": "18",
           "quote": "we afterwards took up his bones, as being more precious than the most exquisite jewels, and more purified than gold",
           "url": "https://www.newadvent.org/fathers/0102.htm"
-        },
-        {
-          "date": "787",
-          "who": "Second Council of Nicaea",
-          "work": "",
-          "text": "Defines the veneration of holy images against the iconoclasts.",
-          "url": "https://www.newadvent.org/fathers/3819.htm"
         }
       ],
-      "dropBy": "Zurich cleared its churches of images in 1524. Edward VI's injunctions of 1547 ordered their removal in England.",
+      "dissent": "Vigilantius (c. 406) opposed the veneration of relics; Jerome answered him in Against Vigilantius.",
+      "dropBy": "Rejected by the Reformers in the 1520s. Cromwell's injunctions of 1538 ordered shrines and relics removed in England.",
       "brethren": "Rejected."
     },
     {
@@ -902,11 +988,18 @@ window.TIMELINE = {
       "name": "Sola scriptura",
       "lane": "added",
       "start": 1519,
-      "def": 1646,
+      "def": 1563,
       "startLabel": "1519 Leipzig",
-      "defLabel": "1577 Formula of Concord; 1646 Westminster",
-      "summary": "Scripture alone as the sole rule of faith, judging councils and tradition.",
+      "defLabel": "1563 Article 6; 1646 Westminster",
+      "summary": "Scripture alone as the rule of faith, judging the Church's tradition and councils. Wycliffe placed Scripture above the Church's determinations in the 1370s; Luther made it the Reformation principle.",
       "witnesses": [
+        {
+          "date": "1378",
+          "who": "John Wycliffe",
+          "work": "On the Truth of Holy Scripture",
+          "text": "Argues for the supreme authority of Scripture over the Church's determinations (the antecedent).",
+          "url": "https://plato.stanford.edu/entries/wyclif/"
+        },
         {
           "date": "1519",
           "who": "Martin Luther",
@@ -922,7 +1015,8 @@ window.TIMELINE = {
         }
       ],
       "brethren": "Held.",
-      "noBefore": "No writer before the sixteenth century makes Scripture the only rule over the Church's tradition and councils."
+      "ante": 1378,
+      "anteLabel": "1378, Wycliffe"
     },
     {
       "id": "sola-fide",
@@ -930,8 +1024,15 @@ window.TIMELINE = {
       "lane": "added",
       "start": 1520,
       "startLabel": "1520 Luther",
-      "summary": "Justification by faith alone.",
+      "summary": "Justification by faith alone, in the Reformation sense: forensic, apart from works. Clement and others speak of justification by faith; the Reformation doctrine is Luther's.",
       "witnesses": [
+        {
+          "date": "c. 96",
+          "who": "Clement of Rome",
+          "work": "1 Clement 32",
+          "quote": "are not justified by ourselves, nor by our own wisdom, or understanding, or godliness, or works... but by that faith",
+          "url": "https://www.newadvent.org/fathers/1010.htm"
+        },
         {
           "date": "1520",
           "who": "Martin Luther",
@@ -946,7 +1047,9 @@ window.TIMELINE = {
           "quote": "allein durch den Glauben (by faith alone)"
         }
       ],
-      "brethren": "Held."
+      "brethren": "Held.",
+      "ante": 96,
+      "anteLabel": "c. 96, Clement of Rome"
     },
     {
       "id": "security",
@@ -984,7 +1087,9 @@ window.TIMELINE = {
         "work": "The Brethren",
         "quote": "hardly anyone ever expected to know in this world the certainty of salvation.",
         "url": "https://www.stempublishing.com/authors/miller/Brethren.html"
-      }
+      },
+      "ante": 428,
+      "anteLabel": "428, Augustine on perseverance"
     },
     {
       "id": "no-clergy",
@@ -994,6 +1099,12 @@ window.TIMELINE = {
       "startLabel": "1827 to 1829, Dublin",
       "summary": "No ordained ministry; any brother may speak as the Spirit leads.",
       "witnesses": [
+        {
+          "date": "c. 1650",
+          "who": "The Quakers",
+          "work": "",
+          "text": "Abandon a separate ordained ministry, on different grounds (the antecedent)."
+        },
         {
           "date": "1827 to 1829",
           "who": "Groves, Bellett, Cronin, Darby",
@@ -1007,7 +1118,9 @@ window.TIMELINE = {
         "quote": "The Notion of a Clergyman, dispensationally the sin against the Holy Ghost.",
         "url": "https://www.stempublishing.com/authors/darby/ECCLESIA/01003E.html"
       },
-      "brethren": "Held."
+      "brethren": "Held.",
+      "ante": 1650,
+      "anteLabel": "c. 1650, the Quakers"
     },
     {
       "id": "ruin",
@@ -1039,8 +1152,14 @@ window.TIMELINE = {
       "def": 1840,
       "startLabel": "1827, by Darby's account; 1830 in print",
       "defLabel": "1840 Hopes of the Church of God",
-      "summary": "The Church is caught up before the tribulation; Christ comes for His saints before He comes with them.",
+      "summary": "The Church is caught up before the tribulation; Christ comes for His saints before He comes with them. Darby's 1830 words show an expected catching up; the fully stated pre-tribulation scheme is in his Geneva lectures of 1840.",
       "witnesses": [
+        {
+          "date": "1788",
+          "who": "Morgan Edwards",
+          "work": "Two Academical Exercises",
+          "text": "Describes the saints caught up some three and a half years before Christ's appearing (the antecedent)."
+        },
         {
           "date": "1831 to 1833",
           "who": "Powerscourt conferences",
@@ -1073,7 +1192,9 @@ window.TIMELINE = {
         "quote": "what was a matter of principle forty years ago is now verifying before our eyes. The doctrines of the Church, of the rapture of the saints, are a relief",
         "url": "https://www.stempublishing.com/authors/darby/ECCLESIA/14014E.html"
       },
-      "brethren": "Held."
+      "brethren": "Held.",
+      "ante": 1788,
+      "anteLabel": "1788, Morgan Edwards"
     },
     {
       "id": "dispensations",
@@ -1084,7 +1205,14 @@ window.TIMELINE = {
       "startLabel": "1836",
       "defLabel": "1840 Geneva lectures",
       "summary": "History falls into dispensations, each ending in failure. Israel has earthly promises; the Church has a heavenly calling; the kingdom is postponed.",
-      "witnesses": [],
+      "witnesses": [
+        {
+          "date": "1742",
+          "who": "Isaac Watts",
+          "work": "The Harmony of all the Religions which God ever Prescribed",
+          "text": "Divides sacred history into dispensations (the antecedent)."
+        }
+      ],
       "darby": {
         "date": "1840",
         "work": "The Hopes of the Church of God, lecture 1",
@@ -1104,7 +1232,9 @@ window.TIMELINE = {
         "work": "The Brethren",
         "quote": "To speak of the church as the body of Christ, of which He is the glorified Head in heaven, and of its being indwelt and governed by the Holy Ghost, were new truths in the ears of Christendom.",
         "url": "https://www.stempublishing.com/authors/miller/Brethren.html"
-      }
+      },
+      "ante": 1742,
+      "anteLabel": "1742, Isaac Watts"
     },
     {
       "id": "church-ages",
@@ -1116,6 +1246,12 @@ window.TIMELINE = {
       "defLabel": "1839 Darby",
       "summary": "Revelation 2 and 3 as a consecutive history of the Church, with Thyatira as Rome continuing to the end. Victorinus and Tyconius read the seven as one universal Church, not as successive ages.",
       "witnesses": [
+        {
+          "date": "1609",
+          "who": "Thomas Brightman",
+          "work": "Apocalypsis Apocalypseos",
+          "text": "Moves towards reading the seven churches as periods of church history (the antecedent)."
+        },
         {
           "date": "1627",
           "who": "Joseph Mede",
@@ -1135,7 +1271,9 @@ window.TIMELINE = {
         "quote": "The church as a whole has proved to be in a hopeless condition",
         "url": "https://www.stempublishing.com/authors/darby/PROPHET/05042E_A.html"
       },
-      "brethren": "Held."
+      "brethren": "Held.",
+      "ante": 1609,
+      "anteLabel": "1609, Brightman"
     },
     {
       "id": "bethesda",
@@ -1169,8 +1307,8 @@ window.TIMELINE = {
       "end": 426,
       "startLabel": "c. 155, Justin",
       "endLabel": "c. 426, Augustine",
-      "revived": 1827,
-      "summary": "An early opinion, held by Justin and Irenaeus, never defined, and set aside after Augustine. The Brethren revived it from the 1820s, joined to the secret rapture. The faint early segment shows the early witnesses; the solid bar shows the doctrine as this line holds it.",
+      "revived": 1627,
+      "summary": "An early opinion, held by Justin and Irenaeus, never defined, and set aside after Augustine. Mede and Alsted revived it in 1627, Mede within the Church of England. The Brethren hold it within Darby's dispensational scheme.",
       "witnesses": [
         {
           "date": "c. 155",
@@ -1192,17 +1330,24 @@ window.TIMELINE = {
           "work": "City of God 20.7",
           "quote": "the Church even now is the kingdom of Christ",
           "url": "https://www.newadvent.org/fathers/120120.htm"
+        },
+        {
+          "date": "1627",
+          "who": "Joseph Mede and Johann Heinrich Alsted",
+          "work": "Clavis Apocalyptica; Diatribe de mille annis",
+          "text": "Revive premillennialism in Protestant theology."
         }
       ],
-      "brethren": "Held, revived by the Brethren after a gap of some fourteen centuries. Early premillennialism had no secret rapture and no separate destiny for the Church.",
-      "special": "revived"
+      "brethren": "Held, joined to the secret rapture and the separation of Israel and the Church.",
+      "special": "revived",
+      "revivedLabel": "1627, Mede and Alsted"
     },
     {
       "id": "transubstantiation",
       "name": "Transubstantiation",
-      "start": 350,
+      "start": 1079,
       "def": 1215,
-      "startLabel": "c. 350, Cyril of Jerusalem",
+      "startLabel": "1079, Berengar's oath",
       "defLabel": "1215 Lateran IV; 1551 Trent",
       "summary": "The whole substance of the bread and wine becomes the body and blood of Christ.",
       "witnesses": [
@@ -1214,6 +1359,12 @@ window.TIMELINE = {
           "url": "https://www.newadvent.org/fathers/310122.htm"
         },
         {
+          "date": "1079",
+          "who": "Roman synod",
+          "work": "Oath imposed on Berengar",
+          "text": "Requires him to confess the bread and wine 'substantially changed' into Christ's body and blood."
+        },
+        {
           "date": "1215",
           "who": "Fourth Lateran Council",
           "work": "Canon 1",
@@ -1222,15 +1373,17 @@ window.TIMELINE = {
         }
       ],
       "lane": "late",
-      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions.",
+      "ante": 350,
+      "anteLabel": "c. 350, Cyril of Jerusalem"
     },
     {
       "id": "purgatory",
       "name": "Purgatory",
-      "start": 213,
-      "def": 1439,
-      "startLabel": "c. 213, Tertullian",
-      "defLabel": "1439 Florence; 1563 Trent",
+      "start": 593,
+      "def": 1274,
+      "startLabel": "593, Gregory the Great",
+      "defLabel": "1274 Lyons II; 1439 Florence; 1563 Trent",
       "summary": "Those who die in grace but not fully purified are cleansed after death and helped by the prayers of the living.",
       "witnesses": [
         {
@@ -1248,6 +1401,12 @@ window.TIMELINE = {
           "url": "https://www.newadvent.org/fathers/1302.htm"
         },
         {
+          "date": "593",
+          "who": "Gregory the Great",
+          "work": "Dialogues 4",
+          "text": "Teaches a purifying fire before the judgement for lesser faults."
+        },
+        {
           "date": "1439",
           "who": "Council of Florence",
           "work": "",
@@ -1256,7 +1415,9 @@ window.TIMELINE = {
         }
       ],
       "lane": "late",
-      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions.",
+      "ante": 213,
+      "anteLabel": "c. 213, Tertullian"
     },
     {
       "id": "seven",
@@ -1287,10 +1448,10 @@ window.TIMELINE = {
     {
       "id": "indulgences",
       "name": "Indulgences",
-      "start": 250,
+      "start": 1095,
       "def": 1563,
-      "startLabel": "c. 250, Cyprian",
-      "defLabel": "1095 Clermont; 1563 Trent",
+      "startLabel": "1095, Clermont",
+      "defLabel": "1343 Unigenitus; 1563 Trent",
       "summary": "The Church remits temporal punishment due to forgiven sin from the treasury of Christ and the saints.",
       "witnesses": [
         {
@@ -1308,16 +1469,18 @@ window.TIMELINE = {
         }
       ],
       "lane": "late",
-      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions.",
+      "ante": 250,
+      "anteLabel": "c. 250, Cyprian"
     },
     {
-      "id": "papacy",
-      "name": "Papal primacy and infallibility",
+      "id": "primacy",
+      "name": "Roman primacy and universal jurisdiction",
       "start": 180,
       "def": 1870,
       "startLabel": "c. 180, Irenaeus",
-      "defLabel": "1870 Vatican I",
-      "summary": "The Bishop of Rome holds universal jurisdiction and, defining faith or morals ex cathedra, cannot err.",
+      "defLabel": "1439 Florence; 1870 Vatican I",
+      "summary": "The Bishop of Rome holds the first place among bishops and full jurisdiction over the whole Church.",
       "witnesses": [
         {
           "date": "c. 180",
@@ -1330,27 +1493,41 @@ window.TIMELINE = {
           "date": "1870",
           "who": "First Vatican Council",
           "work": "Pastor Aeternus",
-          "quote": "such definitions of the Roman pontiff are of themselves, and not by the consent of the church, irreformable.",
+          "text": "Defines universal jurisdiction.",
           "url": "https://www.papalencyclicals.net/councils/ecum20.htm"
         }
       ],
       "lane": "late",
-      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions.",
+      "ante": 96,
+      "anteLabel": "c. 96, Clement of Rome writes to Corinth"
     },
     {
       "id": "immaculate",
       "name": "Immaculate Conception",
-      "start": 370,
+      "start": 1120,
       "def": 1854,
-      "startLabel": "c. 370, Ephrem",
+      "startLabel": "c. 1120, Eadmer",
       "defLabel": "1854 Ineffabilis Deus",
-      "summary": "Mary was preserved from original sin from the first moment of her conception.",
+      "summary": "Mary was preserved from original sin from the first moment of her conception. Ephrem speaks of her purity; Eadmer is the first to defend her conception explicitly; Bernard and Aquinas had reservations; Scotus answered them.",
       "witnesses": [
         {
           "date": "c. 370",
           "who": "Ephrem the Syrian",
           "work": "Nisibene Hymns 27",
           "quote": "there is no blemish in you, nor any stains upon your Mother."
+        },
+        {
+          "date": "c. 1120",
+          "who": "Eadmer of Canterbury",
+          "work": "Treatise on the Conception of Mary",
+          "text": "First explicit defence of the doctrine."
+        },
+        {
+          "date": "c. 1300",
+          "who": "John Duns Scotus",
+          "work": "",
+          "text": "Answers the objection with 'preservative redemption'."
         },
         {
           "date": "1854",
@@ -1361,7 +1538,9 @@ window.TIMELINE = {
         }
       ],
       "lane": "late",
-      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions.",
+      "ante": 370,
+      "anteLabel": "c. 370, Ephrem on Mary's purity"
     },
     {
       "id": "assumption",
@@ -1394,10 +1573,45 @@ window.TIMELINE = {
       ],
       "lane": "late",
       "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
+    },
+    {
+      "id": "infallibility",
+      "name": "Papal infallibility",
+      "lane": "late",
+      "ante": 519,
+      "anteLabel": "519, Formula of Hormisdas",
+      "start": 1280,
+      "startLabel": "c. 1280, Peter Olivi",
+      "def": 1870,
+      "defLabel": "1870 Vatican I",
+      "summary": "When the pope defines a doctrine of faith or morals ex cathedra, he cannot err.",
+      "witnesses": [
+        {
+          "date": "519",
+          "who": "Formula of Hormisdas",
+          "work": "",
+          "text": "Affirms that in the Apostolic See the Catholic religion has always been kept unblemished (the antecedent)."
+        },
+        {
+          "date": "c. 1280",
+          "who": "Peter Olivi",
+          "work": "",
+          "text": "The first explicit argument for papal infallibility."
+        },
+        {
+          "date": "1870",
+          "who": "First Vatican Council",
+          "work": "Pastor Aeternus",
+          "quote": "such definitions of the Roman pontiff are of themselves, and not by the consent of the church, irreformable.",
+          "url": "https://www.papalencyclicals.net/councils/ecum20.htm"
+        }
+      ],
+      "brethren": "Not held. Shown so the same rule is applied to Rome's late definitions."
     }
   ],
   "traditions": [
     "Catholic",
+    "Orthodox",
     "Lutheran",
     "Anglican",
     "Reformed",
@@ -1405,6 +1619,7 @@ window.TIMELINE = {
   ],
   "traditionsShort": [
     "Cath.",
+    "Orth.",
     "Luth.",
     "Angl.",
     "Ref.",
@@ -1413,17 +1628,19 @@ window.TIMELINE = {
   "compare": {
     "lords-day": [
       "Y",
+      "Y",
       "P",
       "P",
       "P",
       "Y",
       {
-        "1": "Weekly communion intended; practice varied.",
-        "2": "Sunday Communion appointed; often monthly or less in practice.",
-        "3": "Calvin wanted weekly; Geneva kept it quarterly."
+        "2": "Weekly communion intended; practice varied.",
+        "3": "Sunday Communion appointed; often monthly or less in practice.",
+        "4": "Calvin wanted weekly; Geneva kept it quarterly."
       }
     ],
     "trinity": [
+      "Y",
       "Y",
       "Y",
       "Y",
@@ -1435,9 +1652,11 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
+      "Y",
       "Y"
     ],
     "natures": [
+      "Y",
       "Y",
       "Y",
       "Y",
@@ -1450,8 +1669,9 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
+      "Y",
       {
-        "1": "Luther questioned Hebrews, James, Jude and Revelation but kept them in his Bible."
+        "2": "Luther questioned Hebrews, James, Jude and Revelation but kept them in his Bible."
       }
     ],
     "household-baptism": [
@@ -1459,9 +1679,10 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
+      "Y",
       "P",
       {
-        "4": "Households baptised, but baptism is denied to give new life."
+        "5": "Households baptised, but baptism is denied to give new life."
       }
     ],
     "creeds": [
@@ -1469,108 +1690,124 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
+      "Y",
       "N",
       {
-        "3": "Reformed churches use the creeds and add their own confessions.",
-        "4": "Content held; creeds not said and given no authority."
+        "4": "Reformed churches use the creeds and add their own confessions.",
+        "5": "Content held; creeds not said and given no authority."
       }
     ],
     "sacrifice": [
+      "Y",
       "Y",
       "N",
       "N",
       "N",
       "N",
       {
-        "2": "Article 31 rejects the sacrifices of Masses."
+        "3": "Article 31 rejects the sacrifices of Masses."
       }
     ],
     "real-presence": [
       "Y",
       "Y",
+      "Y",
       "P",
       "P",
       "N",
       {
-        "1": "Christ's body and blood truly present (Augsburg Confession, art. 10).",
-        "2": "Article 28: given and received 'after an heavenly and spiritual manner'.",
-        "3": "Calvin: a real but spiritual feeding on Christ."
+        "2": "Christ's body and blood truly present (Augsburg Confession, art. 10).",
+        "3": "Article 28: given and received 'after an heavenly and spiritual manner'.",
+        "4": "Calvin: a real but spiritual feeding on Christ.",
+        "5": "Christ present at the Supper by the Spirit, not in the elements."
       }
     ],
     "regeneration": [
       "Y",
       "Y",
       "Y",
+      "Y",
       "P",
       "N",
       {
-        "2": "Book of Common Prayer: 'this child is regenerate'.",
-        "3": "Grace conferred to the elect, not tied to the moment of baptism (Westminster 28.6)."
+        "3": "Book of Common Prayer: 'this child is regenerate'.",
+        "4": "Grace conferred to the elect, not tied to the moment of baptism (Westminster 28.6)."
       }
     ],
     "confession": [
       "Y",
       "Y",
+      "Y",
       "P",
       "N",
       "N",
       {
-        "1": "Private absolution retained (Augsburg Confession, art. 11).",
-        "2": "Absolution in the Visitation of the Sick; private confession optional."
+        "2": "Private absolution retained (Augsburg Confession, art. 11).",
+        "3": "Absolution in the Visitation of the Sick; private confession optional."
       }
     ],
     "dead": [
       "Y",
+      "Y",
       "N",
       "N",
       "N",
-      "N"
+      "N",
+      {
+        "1": "Prayer for the dead held; purgatory as defined in the West rejected."
+      }
     ],
     "saints": [
+      "Y",
       "Y",
       "P",
       "N",
       "N",
       "N",
       {
-        "1": "Saints pray for the Church in general, but are not to be invoked (Apology, art. 21).",
-        "2": "Article 22 rejects invocation of saints."
+        "2": "The saints pray for the Church, but are not to be invoked (Apology, art. 21).",
+        "3": "Article 22 rejects invocation of saints."
       }
     ],
     "ever-virgin": [
       "Y",
+      "Y",
       "P",
       "P",
       "P",
       "N",
       {
-        "1": "Luther held it; later Lutherans let it go.",
-        "2": "Held by many Anglican divines; never required.",
-        "3": "Zwingli and Calvin did not deny it; later Reformed let it go."
+        "2": "Luther held it; later Lutherans let it go.",
+        "3": "Held by many Anglican divines; never required.",
+        "4": "Zwingli and Calvin did not deny it; later Reformed let it go."
       }
     ],
     "deutero": [
       "Y",
+      "Y",
       "P",
       "P",
       "N",
       "N",
       {
-        "1": "Printed in an appendix as useful to read, not as Scripture.",
-        "2": "Article 6: read 'for example of life', not to establish doctrine."
+        "1": "Received, with some further books, as read in the churches.",
+        "2": "Printed in an appendix as useful to read, not as Scripture.",
+        "3": "Article 6: read 'for example of life', not to establish doctrine."
       }
     ],
     "succession": [
       "Y",
+      "Y",
       "P",
       "Y",
       "N",
       "N",
       {
-        "1": "Kept in Sweden and Finland; not elsewhere."
+        "2": "Kept in Sweden and Finland; not elsewhere."
       }
     ],
     "ministry": [
+      "Y",
       "Y",
       "Y",
       "Y",
@@ -1582,13 +1819,16 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
+      "Y",
       "N",
       {
-        "1": "One holy Church to continue forever (Augsburg Confession, art. 7).",
-        "3": "Westminster 25.2: the visible catholic Church."
+        "2": "One holy Church to continue forever (Augsburg Confession, art. 7).",
+        "4": "Westminster 25.2: the visible catholic Church.",
+        "5": "Spiritual unity held; the visible Church held to be in ruins."
       }
     ],
     "sola-scriptura": [
+      "N",
       "N",
       "Y",
       "Y",
@@ -1597,36 +1837,40 @@ window.TIMELINE = {
     ],
     "sola-fide": [
       "N",
+      "N",
       "Y",
       "Y",
       "Y",
       "Y",
       {
-        "2": "Article 11."
+        "3": "Article 11."
       }
     ],
     "security": [
+      "N",
       "N",
       "N",
       "P",
       "Y",
       "Y",
       {
-        "1": "The Formula of Concord teaches that the regenerate can fall away.",
-        "2": "Article 17 teaches predestination; Anglicans divided on assurance."
+        "2": "The Formula of Concord teaches that the regenerate can fall away.",
+        "3": "Article 17 teaches predestination; Anglicans divided on assurance."
       }
     ],
     "church-ages": [
       "N",
       "N",
       "N",
+      "N",
       "P",
       "Y",
       {
-        "3": "Some Puritan commentators (Brightman, Mede); in no confession."
+        "4": "Some Puritan commentators (Brightman, Mede); in no confession."
       }
     ],
     "no-clergy": [
+      "N",
       "N",
       "N",
       "N",
@@ -1638,9 +1882,11 @@ window.TIMELINE = {
       "N",
       "N",
       "N",
+      "N",
       "Y"
     ],
     "rapture": [
+      "N",
       "N",
       "N",
       "N",
@@ -1652,9 +1898,11 @@ window.TIMELINE = {
       "N",
       "N",
       "N",
+      "N",
       "Y"
     ],
     "bethesda": [
+      "N",
       "N",
       "N",
       "N",
@@ -1665,15 +1913,17 @@ window.TIMELINE = {
       "N",
       "N",
       "N",
+      "N",
       "P",
       "Y",
       {
-        "1": "Augsburg Confession, art. 17, condemns it.",
-        "2": "The 1553 Articles condemned millenarians.",
-        "3": "Held by some Puritans; in no confession."
+        "2": "Augsburg Confession, art. 17, condemns it.",
+        "3": "The 1553 Articles condemned millenarians.",
+        "4": "Held by some Puritans; in no confession."
       }
     ],
     "virgin-birth": [
+      "Y",
       "Y",
       "Y",
       "Y",
@@ -1685,72 +1935,81 @@ window.TIMELINE = {
       "Y",
       "Y",
       "Y",
-      "P",
+      "Y",
+      "Y",
       {
-        "4": "Christ's one return divided into two comings."
+        "5": "Held; Christ's one return is divided into two comings (see the rapture)."
       }
     ],
     "theotokos": [
       "Y",
       "Y",
       "Y",
+      "Y",
       "P",
       "N",
       {
-        "3": "Calvin avoided the title as open to misuse.",
-        "4": "Darby: 'I do not accept the title even of the Mother of God.'"
+        "4": "Calvin avoided the title as open to misuse.",
+        "5": "Darby: 'I do not accept the title even of the Mother of God.'"
       }
     ],
     "confirmation": [
       "Y",
+      "Y",
       "P",
       "P",
       "N",
       "N",
       {
-        "1": "Kept as a rite, not a sacrament.",
-        "2": "Kept as a rite (Order of Confirmation); not a sacrament (Article 25)."
+        "1": "Chrismation, given with baptism.",
+        "2": "Kept as a rite, not a sacrament.",
+        "3": "Kept as a rite (Order of Confirmation); not a sacrament (Article 25)."
       }
     ],
     "anointing": [
       "Y",
-      "N",
-      "N",
-      "N",
-      "N",
-      {
-        "2": "In the 1549 Prayer Book; removed in 1552."
-      }
-    ],
-    "marriage": [
       "Y",
       "N",
       "N",
       "N",
       "N",
       {
-        "2": "Article 25: not to be counted a sacrament of the Gospel."
+        "3": "In the 1549 Prayer Book; removed in 1552."
+      }
+    ],
+    "marriage": [
+      "Y",
+      "Y",
+      "N",
+      "N",
+      "N",
+      "N",
+      {
+        "3": "Article 25: not to be counted a sacrament of the Gospel."
       }
     ],
     "images": [
+      "Y",
       "Y",
       "P",
       "N",
       "N",
       "N",
       {
-        "1": "Images kept in churches as reminders; not venerated."
+        "2": "Images kept in churches as reminders; not venerated."
       }
     ],
     "transubstantiation": [
       "Y",
+      "P",
       "N",
       "N",
       "N",
       "N",
       {
-        "1": "Real Presence held; transubstantiation rejected.",
-        "2": "Article 28 rejects it."
+        "1": "A real change is confessed; the scholastic terms are not binding (the Synod of Jerusalem, 1672, used them).",
+        "2": "Real Presence held; transubstantiation rejected.",
+        "3": "Article 28 rejects it."
       }
     ],
     "purgatory": [
@@ -1759,30 +2018,27 @@ window.TIMELINE = {
       "N",
       "N",
       "N",
+      "N",
       {
-        "2": "Article 22 rejects it."
+        "3": "Article 22 rejects it."
       }
     ],
     "seven": [
       "Y",
+      "P",
       "N",
       "N",
       "N",
       "N",
       {
-        "1": "Two sacraments, sometimes three.",
-        "2": "Article 25: two sacraments of the Gospel."
+        "1": "Seven mysteries commonly counted since the 13th century; the number is not dogmatically fixed.",
+        "2": "Two sacraments, sometimes three.",
+        "3": "Article 25: two sacraments of the Gospel."
       }
     ],
     "indulgences": [
       "Y",
       "N",
-      "N",
-      "N",
-      "N"
-    ],
-    "papacy": [
-      "Y",
       "N",
       "N",
       "N",
@@ -1793,10 +2049,53 @@ window.TIMELINE = {
       "N",
       "N",
       "N",
+      "N",
       "N"
     ],
     "assumption": [
       "Y",
+      "P",
+      "N",
+      "N",
+      "N",
+      "N",
+      {
+        "1": "The Dormition and Mary's bodily taking up are widely held, not defined."
+      }
+    ],
+    "primacy": [
+      "Y",
+      "P",
+      "N",
+      "N",
+      "N",
+      "N",
+      {
+        "1": "Rome's primacy of honour in the first millennium; universal jurisdiction rejected."
+      }
+    ],
+    "two-wills": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+    ],
+    "relics": [
+      "Y",
+      "Y",
+      "N",
+      "N",
+      "N",
+      "N",
+      {
+        "2": "Relics kept in some churches; not venerated."
+      }
+    ],
+    "infallibility": [
+      "Y",
+      "N",
       "N",
       "N",
       "N",
@@ -1828,16 +2127,16 @@ window.TIMELINE = {
       "text": "Between 1547 and 1563 the Church of England drops the sacrifice of the Mass, prayer for the dead, the invocation of saints, anointing and images, and adopts Scripture alone and faith alone. It keeps bishops, confirmation, absolution and baptismal regeneration. The diamonds mark where Zwingli and Luther had dropped the same doctrines first."
     },
     {
-      "title": "Dublin, 1827",
+      "title": "Dublin, 1827 to 1834",
       "range": "1800",
       "hl": "dropped>=1827",
-      "text": "Darby, a priest of the Church of Ireland, gives up what the Church of England had kept: bishops, an ordained ministry, confirmation, absolution, baptismal regeneration, the title Mother of God and a visible Church."
+      "text": "Darby, a priest of the Church of Ireland, leaves its ministry between 1827 and 1834. The Brethren give up what the Church of England had kept: bishops, an ordained ministry, confirmation, absolution, baptismal regeneration, the title Mother of God and a visible Church continuing in history."
     },
     {
       "title": "Twenty-one years",
       "range": "1800",
       "hl": "added>=1800",
-      "text": "Between 1827 and 1848 the Brethren add the ruin of the Church, the secret rapture, dispensations, a revived millennium and separation from evil as the ground of unity. The faint segment on the millennium row is the only early witness among them."
+      "text": "Between 1827 and 1848 the Brethren add the ruin of the Church, the secret rapture, dispensations with Israel and the Church kept apart, and separation from evil as the ground of unity. Hatched segments mark antecedents; none of these has an explicit witness before 1827."
     },
     {
       "title": "The question",
@@ -1845,5 +2144,6 @@ window.TIMELINE = {
       "hl": "lane:kept,lane:form",
       "text": "The Bible the Brethren read and the Trinity they confess both came through the councils of the fourth and fifth centuries. If those councils could be trusted with the canon and the creed, why not with baptism, the Eucharist and the bishops who sat in them?"
     }
-  ]
+  ],
+  "compareNote": "Lutheran = the Book of Concord. Anglican = the 1662 Prayer Book and the Thirty-Nine Articles, the formularies Darby left; modern Anglican practice varies. Reformed = Westminster and the continental confessions. Exclusive Brethren = Kelly-Lowe-Glanton teaching."
 };

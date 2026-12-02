@@ -136,6 +136,8 @@ kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--border-2);bord
 .seg-bar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:4px}
 .seg-bar.seed{border-radius:4px 0 0 4px}
 .seg-bar.solid.joined{border-radius:0 4px 4px 0}
+.seg-bar.ante{border-radius:4px 0 0 4px;opacity:.9}
+.lg-ante{width:22px;height:8px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--kept-seed) 0 3px,transparent 3px 6px);border:1px solid var(--kept-seed)}
 .fd{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;transform:rotate(45deg);background:var(--surface);border:1.5px solid var(--ink);z-index:1;border-radius:1px}
 .lg-fd{width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--ink);display:inline-block;margin:0 3px}
 .still{position:absolute;top:50%;height:0;border-top:2px dashed var(--still);margin-top:-1px}
@@ -249,7 +251,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
 .mk.N{border:1.5px solid var(--muted);opacity:.7}
 .cmp-legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--border)}
 .cmp-legend span{display:inline-flex;gap:6px;align-items:center}
-.trad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.trad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 6px}
 .trad div{background:var(--surface-2);border-radius:10px;padding:8px 6px;text-align:center;font-size:11.5px;color:var(--ink-2)}
 .trad div.eb{outline:1.5px solid var(--accent)}
 .trad .mk{margin-bottom:4px}
@@ -314,8 +316,9 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
   .probe-line span{display:none}
   .tour{padding:14px 12px}
   .tour h3{font-size:22px}
-  .cmp td:first-child{min-width:130px;max-width:150px;font-size:12.5px}
-  .cmp th,.cmp td{padding:8px 5px}
+  .cmp td:first-child{min-width:112px;max-width:130px;font-size:12px}
+  .cmp th{font-size:11px}
+  .cmp th,.cmp td{padding:8px 3px}
   .trad div{font-size:10.5px;padding:7px 3px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -382,15 +385,16 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
     <span><i class="sw" style="background:var(--form)"></i>Form kept, meaning dropped</span>
     <span><i class="sw" style="background:var(--dropped)"></i>Dropped</span>
     <span><i class="sw" style="background:var(--added)"></i>Added</span>
-    <span><i class="lg-seed"></i>Light: first witness to definition</span>
-    <span><i class="lg-fd"></i>First abandoned elsewhere</span>
+    <span><i class="lg-ante"></i>Antecedent</span>
+    <span><i class="lg-seed"></i>Light: first explicit witness to definition</span>
+    <span><i class="lg-fd"></i>First rejected since 1517</span>
     <span><i class="lg-still"></i>Still held by the Catholic Church</span>
     <span id="lgLate" hidden><i class="sw" style="background:var(--late)"></i>Defined late (Catholic)</span>
   </div>
   <section class="chart-card" aria-label="Doctrine timeline">
     <div class="tour" id="tour" aria-live="polite"></div>
     <div class="probe" id="probe">
-      <label for="yr">What this line held in</label>
+      <label for="yr">What this line's Church taught in</label>
       <span class="yv" id="yv">Any year</span>
       <input type="range" id="yr" min="33" max="2026" step="1" value="2026" aria-label="Year">
       <span class="pc" id="pc">Drag to choose a year</span>
@@ -435,9 +439,10 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
       <tr><td><i class="sw" style="display:inline-block;background:var(--late)"></i></td><td><b>Defined late (Catholic).</b> Optional; early seed, late definition.</td></tr>
     </table>
     <p><b>Which doctrines.</b> A doctrine is included if it is (1) an article of the Creed or a definition of the councils from 325 to 787, (2) a point disputed between the Augsburg Confession (1530) and the Council of Trent (1545 to 1563), or (3) a truth Brethren writers say was "recovered", chiefly in Andrew Miller's <i>The Brethren</i> (1879). Matters of discipline, such as clerical celibacy and communion in both kinds, are left out.</p>
-    <p><b>Diamonds</b> mark where a doctrine was first abandoned anywhere, often by Zwingli. The bar ends where this line, through the Church of England, dropped it.</p>
+    <p><b>Three stages, one rule.</b> A hatched segment is an antecedent: an earlier idea related to the doctrine. The light segment runs from the first explicit witness to the formal definition; the solid segment from the definition on. The same rule applies to Catholic, Protestant and Brethren doctrines alike. An early witness does not prove universal acceptance, and the absence of an earlier witness does not prove that no one held it.</p>
+    <p><b>Diamonds</b> mark the first rejection since 1517, often Zwingli. Earlier dissent (Helvidius, Vigilantius, the iconoclasts, Peter of Bruys, Wycliffe) is noted in each panel. The bar ends where this line, through the Church of England, dropped it.</p>
     <p><b>Defined late (Catholic)</b> is optional. These rows follow the Catholic line, not this one, and use the same rule as every other row.</p>
-    <p>The light part of a bar runs from the first clear witness to the formal definition, the solid part from the definition on. The same rule is applied to every doctrine, so a doctrine defined late shows a long light seed rather than a late start.</p>
+    <p>The line of descent traces the Church this line belonged to, not an unbroken institution: it includes Mary I's restoration of communion with Rome (1553 to 1558). The year slider shows what this line's Church taught, not what every Christian held.</p>
     <p>The axis is true to scale. The gap before 1517 and 1827 is part of the evidence, so it is not compressed. Use "1500 to now" or "1800 to 1900" to see the crowded years.</p>
     <p>Sources: the Fathers and councils in the Ante-Nicene and Nicene Fathers translations (New Advent); Darby from his <i>Collected Writings</i> and <i>Letters</i> (STEM Publishing).</p>
     <div class="row-end"><button class="icon-btn" id="aboutClose">Close</button></div>
@@ -509,7 +514,7 @@ function toggleTheme(){
 }
 
 function haystack(d){
-  const parts=[d.name,d.summary,d.brethren,d.dropBy,d.startLabel,d.defLabel,d.endLabel];
+  const parts=[d.name,d.summary,d.brethren,d.dropBy,d.dissent,d.anteLabel,d.startLabel,d.defLabel,d.endLabel];
   (d.witnesses||[]).forEach(w=>parts.push(w.who,w.work,w.quote,w.text,w.date));
   ["darby","darby2","darby3"].forEach(k=>{ if(d[k]) parts.push("Darby",d[k].work,d[k].quote,d[k].date); });
   return parts.filter(Boolean).join(" ").toLowerCase();
@@ -549,15 +554,16 @@ function bars(d, mini){
   const defY = d.def && d.def>d.start ? d.def : null;
   const endY = (d.lane==="dropped"||d.lane==="form"||d.special==="revived") ? d.end : NOW;
   const solidFrom = defY && defY<endY ? defY : d.start;
+  if (d.ante && d.ante<d.start) h+=`<i class="seg-bar ante" style="left:${L(d.ante)}%;width:${w(d.ante,d.start)}%;background:repeating-linear-gradient(135deg,${seed} 0 3px,transparent 3px 6px)"></i>`;
   if (defY && defY<endY) h+=`<i class="seg-bar seed" style="left:${L(d.start)}%;width:${w(d.start,defY)}%;background:${seed}"></i>`;
   h+=`<i class="seg-bar solid ${defY&&defY<endY?"joined":""} ${d.approx?"fade":""}" style="left:${L(solidFrom)}%;width:${w(solidFrom,endY)}%;background:${d.revived?seed:solid}"></i>`;
   if (d.lane==="form") h+=`<i class="seg-bar" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%;background:var(--form);border-radius:0 4px 4px 0"></i>`;
   if (d.special==="revived") h+=`<i class="seg-bar" style="left:${L(d.revived)}%;width:${w(d.revived,NOW)}%;background:${solid}"></i>`;
   if (d.lane==="dropped" && (state.still||mini)) h+=`<i class="still" style="left:${L(d.end)}%;width:${w(d.end,NOW)}%"></i>`;
-  if (d.firstDrop && d.firstDrop<d.end) h+=`<i class="fd" style="left:${L(d.firstDrop)}%" title="First abandoned: ${esc(d.firstDropLabel)}"></i>`;
+  if (d.firstDrop && d.firstDrop<d.end) h+=`<i class="fd" style="left:${L(d.firstDrop)}%" title="First rejected since 1517: ${esc(d.firstDropLabel)}"></i>`;
   if (!mini && state.years){
-    const sp=pct(d.start);
-    if (sp>4 && sp<100) h+=`<span class="yr" style="left:${sp}%">${d.start}</span>`;
+    const sp=pct(d.ante||d.start);
+    if (sp>4 && sp<100) h+=`<span class="yr" style="left:${sp}%">${d.ante||d.start}</span>`;
     else if (sp<=4 && endY<RANGES[state.range][1] && pct(endY)<92 && pct(endY)>0 && d.lane==="dropped") {}
     if ((d.lane==="dropped") && pct(d.end)>0 && pct(d.end)<93 && !state.still) h+=`<span class="yr end" style="left:${pct(d.end)}%">${d.approx?"":d.end}</span>`;
   }
@@ -612,7 +618,7 @@ function renderSummary(){
   const drop=by("dropped"), add=by("added");
   const ref=drop.filter(d=>d.end<1700).length, dar=drop.filter(d=>d.end>=1827).length;
   const in1500=add.filter(d=>!held(d,1500)).length, post=add.filter(d=>key(d)>=1827).length;
-  $("#summary").innerHTML=`Of <b>${ds.length}</b> doctrines in this line, <b>${by("kept").length+by("form").length}</b> go back to the first centuries and are still held, at least in form. <b>${drop.length}</b> were dropped: <b>${ref}</b> at the Reformation, <b>${dar}</b> by Darby. <b>${add.length}</b> were added: in 1500 the Church in England taught none of them, and <b>${post}</b> begin after 1827.`;
+  $("#summary").innerHTML=`Of <b>${ds.length}</b> doctrines in this line, <b>${by("kept").length+by("form").length}</b> go back to the first centuries and are still held, at least in form. <b>${drop.length}</b> were dropped: <b>${ref}</b> at the Reformation, <b>${dar}</b> by the Brethren. <b>${add.length}</b> were added: in 1500 the Church in England taught none of them, and <b>${post}</b> have no explicit witness before 1827.`;
 }
 function renderProbe(){
   const on=state.year!=null; const y=on?state.year:2026;
@@ -627,18 +633,18 @@ const MKL={Y:"Holds it",P:"In part",N:"Does not hold it"};
 function renderCompare(list){
   if(state.view!=="compare"){ $("#cmpView").innerHTML=""; return; }
   const T=D.traditions, S=D.traditionsShort, narrow=innerWidth<760;
-  let h=`<div class="cmp-legend"><span><i class="mk Y"></i>Holds it</span><span><i class="mk P"></i>In part (see note)</span><span><i class="mk N"></i>Does not hold it</span></div><div class="cmp-wrap"><table class="cmp"><thead><tr><th>Doctrine</th>${T.map((t,i)=>`<th class="${i===4?"eb":""}" title="${esc(t)}">${esc(narrow?S[i]:t)}</th>`).join("")}</tr></thead><tbody>`;
+  let h=`<div class="cmp-legend"><span><i class="mk Y"></i>Holds it</span><span><i class="mk P"></i>In part (see note)</span><span><i class="mk N"></i>Does not hold it</span><span style="flex-basis:100%;color:var(--muted)">${esc(D.compareNote||"")}</span></div><div class="cmp-wrap"><table class="cmp"><thead><tr><th>Doctrine</th>${T.map((t,i)=>`<th class="${i===T.length-1?"eb":""}" title="${esc(t)}">${esc(narrow?S[i]:t)}</th>`).join("")}</tr></thead><tbody>`;
   let last=null;
   list.forEach(d=>{
-    if(state.sort==="lane" && d.lane!==last){ last=d.lane; h+=`<tr class="grp"><td colspan="6"><i class="sw" style="display:inline-block;margin-right:8px;background:${COL[d.lane]}"></i>${esc(D.lanes[d.lane].label)}</td></tr>`; }
+    if(state.sort==="lane" && d.lane!==last){ last=d.lane; h+=`<tr class="grp"><td colspan="${T.length+1}"><i class="sw" style="display:inline-block;margin-right:8px;background:${COL[d.lane]}"></i>${esc(D.lanes[d.lane].label)}</td></tr>`; }
     const c=D.compare[d.id]||[], notes=c[5]||{};
-    h+=`<tr class="r ${state.sel===d.id?"sel":""}" data-id="${d.id}" tabindex="0"><td>${hl(d.name)}</td>${[0,1,2,3,4].map(i=>`<td class="${i===4?"eb":""}"><i class="mk ${c[i]}" title="${esc(T[i]+": "+MKL[c[i]]+(notes[i]?". "+notes[i]:""))}" aria-label="${esc(T[i]+": "+MKL[c[i]])}"></i></td>`).join("")}</tr>`;
+    h+=`<tr class="r ${state.sel===d.id?"sel":""}" data-id="${d.id}" tabindex="0"><td>${hl(d.name)}</td>${T.map((_,i)=>`<td class="${i===T.length-1?"eb":""}"><i class="mk ${c[i]}" title="${esc(T[i]+": "+MKL[c[i]]+(notes[i]?". "+notes[i]:""))}" aria-label="${esc(T[i]+": "+MKL[c[i]])}"></i></td>`).join("")}</tr>`;
   });
   $("#cmpView").innerHTML=h+`</tbody></table></div>`;
 }
 function tradHTML(d){
   const c=D.compare[d.id]; if(!c) return ""; const n=c[5]||{};
-  let h=`<h3 class="sec">Where the traditions stand</h3><div class="trad">${D.traditions.map((t,i)=>`<div class="${i===4?"eb":""}"><i class="mk ${c[i]}"></i><br>${esc(D.traditionsShort[i])}</div>`).join("")}</div>`;
+  let h=`<h3 class="sec">Where the traditions stand</h3><div class="trad">${D.traditions.map((t,i)=>`<div class="${i===D.traditions.length-1?"eb":""}"><i class="mk ${c[i]}"></i><br>${esc(D.traditionsShort[i])}</div>`).join("")}</div>`;
   const ks=Object.keys(n); if(ks.length) h+=`<ul class="trad-notes">${ks.map(k=>`<li><b>${esc(D.traditions[k])}:</b> ${esc(n[k])}</li>`).join("")}</ul>`;
   return h;
 }
@@ -680,17 +686,18 @@ function openDoc(id,focus){
   $("#dBadge").innerHTML=`<i class="sw" style="background:${COL[d.lane]}"></i>${esc(D.lanes[d.lane].label)}`;
   $("#dTitle").textContent=d.name;
   const saved=state.range; state.range="all";
-  let facts=`<dt>First witness</dt><dd>${esc(d.startLabel)}</dd>`;
+  let facts=(d.ante?`<dt>Antecedent</dt><dd>${esc(d.anteLabel)}</dd>`:"")+`<dt>${d.ante?"First explicit witness":"First witness"}</dt><dd>${esc(d.startLabel)}</dd>`;
   if(d.defLabel) facts+=`<dt>Defined</dt><dd>${esc(d.defLabel)}</dd>`;
-  if(d.firstDrop) facts+=`<dt>First abandoned</dt><dd>${esc(d.firstDropLabel)}</dd>`;
+  if(d.firstDrop) facts+=`<dt>First rejected since 1517</dt><dd>${esc(d.firstDropLabel)}</dd>`;
   if(d.lane==="dropped") facts+=`<dt>${d.firstDrop?"Dropped in this line":"Dropped"}</dt><dd>${esc(d.endLabel)}</dd>`;
   if(d.lane==="form") facts+=`<dt>Meaning dropped</dt><dd>${esc(d.endLabel)}</dd>`;
-  if(d.revived) facts+=`<dt>Set aside</dt><dd>${esc(d.endLabel)}</dd><dt>Revived</dt><dd>1820s, Brethren</dd>`;
+  if(d.revived) facts+=`<dt>Set aside</dt><dd>${esc(d.endLabel)}</dd><dt>Revived</dt><dd>${esc(d.revivedLabel||"")}</dd>`;
   let b=`<p class="d-sum">${esc(d.summary)}</p><dl class="facts">${facts}</dl><div class="mini">${bars(d,true)}</div><div class="mini-ax"><span>AD 1</span><span>500</span><span>1000</span><span>1500</span><span>2026</span></div>`;
   state.range=saved;
   if (d.witnesses && d.witnesses.length) b+=`<h3 class="sec">${d.lane==="added"?"Witnesses":"Early witnesses"}</h3>`+d.witnesses.map(w=>witnessHTML(w)).join("");
   const dz=["darby","darby2","darby3"].filter(k=>d[k]);
   if (dz.length) b+=`<h3 class="sec">Darby in his own words</h3>`+dz.map(k=>witnessHTML(Object.assign({who:"J. N. Darby"},d[k]),"darby")).join("");
+  if (d.dissent) b+=`<h3 class="sec">Earlier dissent</h3><p class="note">${esc(d.dissent)}</p>`;
   if (d.dropBy) b+=`<h3 class="sec">Who dropped it</h3><p class="note">${esc(d.dropBy)}</p>`;
   if (d.noBefore) b+=`<p class="note">${esc(d.noBefore)}</p>`;
   b+=`<h3 class="sec">Brethren position</h3><p class="note">${esc(d.brethren)}</p>`+tradHTML(d);
@@ -724,7 +731,7 @@ $("#chart").addEventListener("mousemove",e=>{
   const lin=e.target.closest(".lin"); if(lin){ const [a,b]=lin.dataset.tip.split("|"); showTip(e,`<b>${a}</b><div>${b}</div>`); return; }
   const r=e.target.closest(".row"); if(!r || !e.target.closest(".track")) return hideTip();
   const d=D.doctrines.find(x=>x.id===r.dataset.id);
-  let s=`First witness: ${esc(d.startLabel)}`; if(d.defLabel) s+=`<br>Defined: ${esc(d.defLabel)}`; if(d.firstDrop) s+=`<br>First abandoned: ${esc(d.firstDropLabel)}`; if(d.lane==="dropped"||d.lane==="form") s+=`<br>${d.lane==="form"?"Meaning dropped":d.firstDrop?"Dropped in this line":"Dropped"}: ${esc(d.endLabel)}`;
+  let s=`First witness: ${esc(d.startLabel)}`; if(d.defLabel) s+=`<br>Defined: ${esc(d.defLabel)}`; if(d.ante) s=`Antecedent: ${esc(d.anteLabel)}<br>`+s; if(d.firstDrop) s+=`<br>First rejected since 1517: ${esc(d.firstDropLabel)}`; if(d.lane==="dropped"||d.lane==="form") s+=`<br>${d.lane==="form"?"Meaning dropped":d.firstDrop?"Dropped in this line":"Dropped"}: ${esc(d.endLabel)}`;
   showTip(e,`<b>${esc(d.name)}</b><div>${s}</div>`);
 });
 $("#chart").addEventListener("mouseleave",hideTip);
